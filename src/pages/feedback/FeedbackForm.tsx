@@ -81,8 +81,17 @@ export default function FeedbackForm() {
         </div>
 
         {/* 비공개 글 토글 */}
-        <div className="flex justify-between items-center mt-1">
-          <label className="flex items-center cursor-pointer gap-2 select-none">
+        <div className="flex items-center mt-1">
+          {statusMsg && (
+            <p
+              className={`text-sm font-medium ${
+                statusMsg.type === "success" ? "text-green-600" : "text-red-500"
+              }`}
+            >
+              {statusMsg.text}
+            </p>
+          )}
+          <label className="flex items-center cursor-pointer gap-2 select-none ml-auto">
             <span
               className={`text-sm font-medium ${
                 isSecret ? "text-blue-600" : "text-gray-400"
@@ -115,16 +124,6 @@ export default function FeedbackForm() {
               />
             </div>
           </label>
-
-          {statusMsg && (
-            <p
-              className={`text-sm font-medium ${
-                statusMsg.type === "success" ? "text-green-600" : "text-red-500"
-              }`}
-            >
-              {statusMsg.text}
-            </p>
-          )}
         </div>
       </form>
     </div>

@@ -1,5 +1,5 @@
-import { FaExternalLinkAlt, FaGithub, FaReact } from "react-icons/fa";
-import { SiFirebase, SiTailwindcss } from "react-icons/si";
+import { FaExternalLinkAlt, FaGithub, FaReact, FaLayerGroup, FaBolt } from "react-icons/fa";
+import { SiFirebase, SiTailwindcss, SiReactrouter } from "react-icons/si";
 
 export default function PortfolioWebsiteDetail() {
   return (
@@ -226,6 +226,68 @@ export default function PortfolioWebsiteDetail() {
                   하여 해결함. Native CSS 문법을 활용해 더 직관적이고 빠르게
                   커스텀 애니메이션을 구현함.
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 지속적인 유지보수 */}
+        <div>
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-indigo-500 pl-3">
+            🔄 지속적인 유지보수
+          </h3>
+
+          <div className="bg-gradient-to-br from-blue-50 via-indigo-50 to-slate-50 p-6 rounded-2xl border border-indigo-100 shadow-sm">
+            {/* 상태 뱃지 */}
+            <div className="flex items-center gap-2 mb-4">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                Live · 지속 업데이트 중
+              </span>
+            </div>
+
+            <p className="text-gray-700 leading-relaxed mb-6">
+              이 포트폴리오는 <strong className="text-gray-900">완성된 결과물이 아닌 현재도 진행 중인 프로젝트</strong>입니다.
+              새로 배운 기술과 패턴을 직접 적용하는 실험 공간으로 활용하며, React Router 도입을 시작으로
+              구조 개선과 성능 최적화 작업을 지속적으로 이어가고 있습니다.
+            </p>
+
+            {/* 최근 업데이트 카드 3개 */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="bg-white rounded-xl p-4 border border-blue-100 shadow-sm">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
+                    <SiReactrouter className="text-blue-500 text-sm" />
+                  </div>
+                  <span className="text-xs font-bold text-gray-800">React Router 도입</span>
+                </div>
+                <p className="text-xs text-gray-500 leading-relaxed">
+                  URL 기반 라우팅으로 전환해 딥링크 지원 및 브라우저 히스토리 관리를 개선했습니다.
+                </p>
+              </div>
+
+              <div className="bg-white rounded-xl p-4 border border-indigo-100 shadow-sm">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-7 h-7 rounded-lg bg-indigo-100 flex items-center justify-center shrink-0">
+                    <FaLayerGroup className="text-indigo-500 text-sm" />
+                  </div>
+                  <span className="text-xs font-bold text-gray-800">Feature-based 구조</span>
+                </div>
+                <p className="text-xs text-gray-500 leading-relaxed">
+                  관심사 기반 폴더 구조로 리팩토링해 컴포넌트 재사용성과 유지보수성을 높였습니다.
+                </p>
+              </div>
+
+              <div className="bg-white rounded-xl p-4 border border-purple-100 shadow-sm">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-7 h-7 rounded-lg bg-purple-100 flex items-center justify-center shrink-0">
+                    <FaBolt className="text-purple-500 text-sm" />
+                  </div>
+                  <span className="text-xs font-bold text-gray-800">성능 최적화</span>
+                </div>
+                <p className="text-xs text-gray-500 leading-relaxed">
+                  코드 스플리팅, 이미지 로딩 최적화, 렌더링 최소화 등 성능 개선 작업을 진행하고 있습니다.
+                </p>
               </div>
             </div>
           </div>

@@ -23,11 +23,11 @@ export default function Projects() {
         </p>
       </div>
 
-      <div className="animate-fade-in-up grid grid-cols-1 lg:grid-cols-2 gap-6 pb-10">
+      <div className="animate-fade-in-up grid grid-cols-1 lg:grid-cols-2 gap-6 pb-10 items-start">
         {sorted.map((project, index) => (
           <div
             key={project.id}
-            className="h-full transform transition duration-300 hover:-translate-y-1"
+            className="transform transition duration-300 hover:-translate-y-1"
           >
             <ProjectCard
               project={project}
@@ -36,7 +36,7 @@ export default function Projects() {
             />
           </div>
         ))}
-        <div className="h-full transform transition duration-300 hover:-translate-y-1">
+        <div className="transform transition duration-300 hover:-translate-y-1">
           <ContinuousCard />
         </div>
       </div>

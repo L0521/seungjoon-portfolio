@@ -1,16 +1,19 @@
-import { FaCheckCircle } from "react-icons/fa";
+import { FaCheckCircle, FaChalkboardTeacher } from "react-icons/fa";
 
 export default function UMCDetail() {
   return (
     <div className="animate-fade-in-up flex flex-col gap-8">
       {/* 타이틀 영역 */}
       <div className="border-b border-gray-200 pb-4">
-        <h2 className="text-3xl font-bold text-gray-900">
-          UMC 9th Web Part Challenger
-        </h2>
+        <div className="flex items-center gap-3 mb-1">
+          <FaChalkboardTeacher className="text-3xl text-blue-500 shrink-0" />
+          <h2 className="text-3xl font-bold text-gray-900">
+            UMC 9th Web Part Challenger
+          </h2>
+        </div>
         <div className="flex items-center gap-2 mt-2">
-          <span className="px-2 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded">
-            Term
+          <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">
+            Period
           </span>
           <p className="text-gray-500 text-sm">2025.09 ~ 2026.02</p>
         </div>

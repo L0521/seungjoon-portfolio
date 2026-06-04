@@ -30,7 +30,7 @@ export default function ProovyDetail() {
           <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">
             Period
           </span>
-          <p className="text-sm text-gray-500">2025.12 ~ Present</p>
+          <p className="text-sm text-gray-500">2025.12 ~ 2026.02</p>
         </div>
       </div>
 
@@ -534,10 +534,15 @@ export default function ProovyDetail() {
             <FaGithub className="text-xl" /> 코드 바로가기
             <FaExternalLinkAlt className="text-xs opacity-50" />
           </a>
-          <button className="flex-1 flex justify-center items-center gap-2 px-6 py-3 bg-white text-gray-600 rounded-xl border border-gray-300 hover:bg-gray-50 transition-all shadow-md hover:shadow-lg font-semibold">
-            📂 프로젝트 회고록 (준비 중)
+          <a
+            href="https://untitled-coding.tistory.com/28"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 flex justify-center items-center gap-2 px-6 py-3 bg-white text-gray-600 rounded-xl border border-gray-300 hover:bg-gray-50 transition-all shadow-md hover:shadow-lg font-semibold"
+          >
+            📂 프로젝트 회고록
             <FaExternalLinkAlt className="text-xs opacity-50" />
-          </button>
+          </a>
         </div>
       </div>
     </div>

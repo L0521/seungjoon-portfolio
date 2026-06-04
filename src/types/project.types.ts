@@ -5,6 +5,8 @@ export interface TechBadge {
   colorClass: string;
 }
 
+export type ProjectStatus = "in-progress" | "launching" | "completed";
+
 export interface Project {
   id: string;
   title: string;
@@ -12,5 +14,7 @@ export interface Project {
   description: string;
   techStack: TechBadge[];
   sortDate: string;
+  thumbnail?: string;
+  status?: ProjectStatus;
   DetailComponent: ComponentType;
 }

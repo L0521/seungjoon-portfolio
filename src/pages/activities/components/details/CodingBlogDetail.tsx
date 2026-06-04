@@ -5,9 +5,12 @@ export default function CodingBlogDetail() {
     <div className="animate-fade-in-up flex flex-col gap-8 pb-10 mb">
       {/* 타이틀 영역 */}
       <div className="border-b border-gray-200 pb-4">
-        <h2 className="text-3xl font-bold text-gray-900">코딩 블로그 운영</h2>
+        <div className="flex items-center gap-3 mb-1">
+          <FaPenNib className="text-3xl text-purple-500 shrink-0" />
+          <h2 className="text-3xl font-bold text-gray-900">코딩 블로그 운영</h2>
+        </div>
         <div className="flex items-center gap-2 mt-2">
-          <span className="px-2 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded">
+          <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">
             Period
           </span>
           <p className="text-sm text-gray-500">2022.01 ~ Present</p>

@@ -38,17 +38,19 @@ const ActivityCard = memo(function ActivityCard({
   const Icon = activity.icon;
 
   return (
-    <div className="h-full">
+    <div>
       <div
         onClick={onClick}
         style={{ animationDelay }}
-        className={`h-full relative animate-fade-in-up flex flex-col gap-4 p-6 border rounded-2xl border-gray-200 shadow-sm hover:shadow-md ${accent.border} transition-all bg-white cursor-pointer group`}
+        className={`relative animate-fade-in-up flex flex-col gap-4 p-6 border rounded-2xl border-gray-200 shadow-sm hover:shadow-md ${accent.border} transition-all bg-white cursor-pointer group`}
       >
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-3">
-            <Icon
-              className={`${activity.iconClass} group-hover:scale-110 transition-transform`}
-            />
+            <div className="w-8 h-8 flex items-center justify-center shrink-0">
+              <Icon
+                className={`text-2xl ${activity.iconClass} group-hover:scale-110 transition-transform`}
+              />
+            </div>
             <h3
               className={`text-2xl font-bold text-gray-800 ${accent.title} transition-colors`}
             >
@@ -60,7 +62,7 @@ const ActivityCard = memo(function ActivityCard({
           </span>
         </div>
 
-        <p className="text-gray-600 leading-relaxed break-keep flex-grow">
+        <p className="text-gray-600 leading-relaxed break-keep">
           {activity.description}
         </p>
 

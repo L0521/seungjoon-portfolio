@@ -2,14 +2,15 @@ import type { Project } from "../types/project.types";
 import PortfolioWebsiteDetail from "../pages/projects/components/details/PortfolioWebsiteDetail";
 import ProovyDetail from "../pages/projects/components/details/ProovyDetail";
 import HarangDetail from "../pages/projects/components/details/HarangDetail";
+import proovyLogo from "../assets/Projects/Proovy/logo.png";
 
 export const PROJECTS: Project[] = [
   {
     id: "harang",
     title: "하랑",
-    period: "2026.01 ~ ",
+    period: "2026.01 ~",
     description:
-      "1365 웹페이지를 리브랜딩하여, 특정 대상을 타겟으로 UI/UX를 설정한 봉사 신청 웹페이지를 제작하였습니다. React와 Spring Boot를 활용하여 첫 풀스택 프로젝트를 진행했습니다.",
+      "1365 웹페이지를 리브랜딩하여, 특정 대상을 타겟으로 UI/UX를 설정한 봉사 신청 웹페이지를 제작하고 있습니다. React와 Spring Boot를 활용하여 첫 풀스택 프로젝트를 진행하고 있습니다.",
     techStack: [
       { name: "React", colorClass: "bg-blue-50 text-blue-600" },
       { name: "TypeScript", colorClass: "bg-blue-50 text-blue-600" },
@@ -22,9 +23,9 @@ export const PROJECTS: Project[] = [
   {
     id: "proovy",
     title: "Proovy",
-    period: "2025.12 ~ 2026.02",
+    period: "2025.12 ~",
     description:
-      "UMC에서 진행한 첫 팀 프로젝트로, 수학 AI 튜터 웹 서비스를 실제 배포를 목적으로 구현했습니다. 웹페이지 UI / UX를 React와 Tailwind CSS를 사용하여 구현하는 걸 맡았습니다.",
+      "UMC에서 시작한 수학 AI 튜터 웹 서비스. 랜딩, 인증, 요금제 등 핵심 페이지의 프론트엔드를 담당했으며, 현재 6월 출시를 앞두고 유지보수를 이어가고 있습니다.",
     techStack: [
       { name: "React", colorClass: "bg-blue-50 text-blue-600" },
       { name: "TypeScript", colorClass: "bg-blue-50 text-blue-600" },
@@ -32,6 +33,7 @@ export const PROJECTS: Project[] = [
       { name: "Zustand", colorClass: "bg-purple-50 text-purple-600" },
     ],
     sortDate: "2025.12",
+    thumbnail: proovyLogo,
     DetailComponent: ProovyDetail,
   },
   {
