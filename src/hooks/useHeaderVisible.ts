@@ -17,6 +17,11 @@ export const useHeaderVisible = (
     setIsReady(false);
   }
 
+  // 트리거 변경 시 이전 페이지의 스크롤 위치를 초기화 (stale 상태 방지)
+  useEffect(() => {
+    lastScrollY.current = 0;
+  }, [trigger]);
+
   useEffect(() => {
     if (!isReady) {
       const readyTimer = setTimeout(() => setIsReady(true), 50);

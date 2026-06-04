@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaPaperPlane } from "react-icons/fa";
 import TextareaAutosize from "react-textarea-autosize";
 import { useFeedbackStore } from "../../stores/useFeedbackStore";
+
+type StatusMsg = { type: "success" | "error"; text: string };
 
 export default function FeedbackForm() {
   const { createFeedback } = useFeedbackStore();
@@ -10,15 +12,21 @@ export default function FeedbackForm() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [isSecret, setIsSecret] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<StatusMsg | null>(null);
+
+  useEffect(() => {
+    if (statusMsg?.type !== "success") return;
+    const t = setTimeout(() => setStatusMsg(null), 2000);
+    return () => clearTimeout(t);
+  }, [statusMsg]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!message.trim() || !nickname.trim() || !password.trim()) {
-      alert("모든 칸에 다 입력해주세요.");
+      setStatusMsg({ type: "error", text: "모든 칸에 다 입력해주세요." });
       return;
     }
 
-    // 스토어 함수 호출 (비동기)
     const success = await createFeedback({
       name: nickname,
       password,
@@ -27,14 +35,13 @@ export default function FeedbackForm() {
     });
 
     if (success) {
-      alert("등록되었습니다!");
-      // 초기화
+      setStatusMsg({ type: "success", text: "등록되었습니다!" });
       setMessage("");
       setNickname("");
       setPassword("");
       setIsSecret(false);
     } else {
-      alert("등록 실패");
+      setStatusMsg({ type: "error", text: "등록에 실패했습니다. 다시 시도해주세요." });
     }
   };
 
@@ -73,9 +80,18 @@ export default function FeedbackForm() {
           </button>
         </div>
 
-        {/* 비공개 글 로직 */}
-        <div className="flex justify-end mt-1">
-          <label className="flex items-center cursor-pointer gap-2 select-none">
+        {/* 비공개 글 토글 */}
+        <div className="flex items-center mt-1">
+          {statusMsg && (
+            <p
+              className={`text-sm font-medium ${
+                statusMsg.type === "success" ? "text-green-600" : "text-red-500"
+              }`}
+            >
+              {statusMsg.text}
+            </p>
+          )}
+          <label className="flex items-center cursor-pointer gap-2 select-none ml-auto">
             <span
               className={`text-sm font-medium ${
                 isSecret ? "text-blue-600" : "text-gray-400"
@@ -100,12 +116,12 @@ export default function FeedbackForm() {
                 className={`block w-10 h-6 rounded-full transition-colors ${
                   isSecret ? "bg-blue-600" : "bg-gray-300"
                 }`}
-              ></div>
+              />
               <div
                 className={`dot absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform transform ${
                   isSecret ? "translate-x-4" : ""
                 }`}
-              ></div>
+              />
             </div>
           </label>
         </div>

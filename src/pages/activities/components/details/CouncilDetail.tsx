@@ -1,14 +1,18 @@
 import CouncilImg from "../../../../assets/Council.jpeg";
+import { FaUserFriends } from "react-icons/fa";
 
 export default function CouncilDetail() {
   return (
     <div className="animate-fade-in-up flex flex-col gap-8">
       {/* 타이틀 영역 */}
       <div className="border-b border-gray-200 pb-4">
-        <h2 className="text-3xl font-bold text-gray-900">학과 1학년 대표</h2>
+        <div className="flex items-center gap-3 mb-1">
+          <FaUserFriends className="text-3xl text-green-500 shrink-0" />
+          <h2 className="text-3xl font-bold text-gray-900">학과 1학년 대표</h2>
+        </div>
         <div className="flex items-center gap-2 mt-2">
-          <span className="px-2 py-1 bg-red-100 text-red-700 text-xs font-bold rounded">
-            Term
+          <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">
+            Period
           </span>
           <p className="text-sm text-gray-500">2023.03 ~ 2023.12</p>
         </div>
@@ -44,11 +48,15 @@ export default function CouncilDetail() {
 
             {/* 이미지 영역 */}
             <div className="w-full md:w-1/3 flex flex-col items-center">
-              <img
-                src={CouncilImg}
-                alt="Council Photo"
-                className="w-full h-auto object-cover rounded-xl border border-gray-200 shadow-sm"
-              />
+              <div className="w-full bg-gray-100 rounded-xl overflow-hidden border border-gray-200 shadow-sm aspect-[3/4]">
+                <img
+                  src={CouncilImg}
+                  alt="Council Photo"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
               <p className="text-gray-400 text-xs mt-2 italic">
                 (한국외대 수학과 학생회 SNS 사진)
               </p>

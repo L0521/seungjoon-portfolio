@@ -1,12 +1,18 @@
 import "./App.css";
+import { lazy } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import PortfolioLayout from "./layout/PortfolioLayout";
-import AboutPage from "./pages/about/AboutPage";
-import ProjectsPage from "./pages/projects/ProjectsPage";
-import ProjectDetailPage from "./pages/projects/ProjectDetailPage";
-import ActivitiesPage from "./pages/activities/ActivitiesPage";
-import ActivityDetailPage from "./pages/activities/ActivityDetailPage";
-import FeedbackPage from "./pages/feedback/FeedbackPage";
+
+const AboutPage = lazy(() => import("./pages/about/AboutPage"));
+const ProjectsPage = lazy(() => import("./pages/projects/ProjectsPage"));
+const ProjectDetailPage = lazy(
+  () => import("./pages/projects/ProjectDetailPage")
+);
+const ActivitiesPage = lazy(() => import("./pages/activities/ActivitiesPage"));
+const ActivityDetailPage = lazy(
+  () => import("./pages/activities/ActivityDetailPage")
+);
+const FeedbackPage = lazy(() => import("./pages/feedback/FeedbackPage"));
 
 function App() {
   return (

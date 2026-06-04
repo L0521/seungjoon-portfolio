@@ -1,14 +1,13 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { useHeaderVisible } from "../../hooks/useHeaderVisible";
-import PortfolioWebsiteDetail from "./components/details/PortfolioWebsiteDetail";
-import ProovyDetail from "./components/details/ProovyDetail";
-import HarangDetail from "./components/details/HarangDetail";
+import { getProjectById } from "../../data/projects.data";
 
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { visible: isHeaderVisible, isTop, isReady } = useHeaderVisible(id);
+  const project = getProjectById(id);
 
   return (
     <div className="flex flex-col h-full select-none relative">
@@ -35,9 +34,11 @@ export default function ProjectDetail() {
 
       {/* --- 상세 내용 본문 --- */}
       <div className="animate-fade-in-up px-6 md:px-12 pt-8 pb-12">
-        {id === "portfolio" && <PortfolioWebsiteDetail />}
-        {id === "proovy" && <ProovyDetail />}
-        {id === "harang" && <HarangDetail />}
+        {project ? (
+          <project.DetailComponent />
+        ) : (
+          <p className="text-gray-500">존재하지 않는 프로젝트입니다.</p>
+        )}
       </div>
     </div>
   );
