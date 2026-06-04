@@ -44,11 +44,15 @@ export default function CouncilDetail() {
 
             {/* 이미지 영역 */}
             <div className="w-full md:w-1/3 flex flex-col items-center">
-              <img
-                src={CouncilImg}
-                alt="Council Photo"
-                className="w-full h-auto object-cover rounded-xl border border-gray-200 shadow-sm"
-              />
+              <div className="w-full bg-gray-100 rounded-xl overflow-hidden border border-gray-200 shadow-sm aspect-[3/4]">
+                <img
+                  src={CouncilImg}
+                  alt="Council Photo"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
               <p className="text-gray-400 text-xs mt-2 italic">
                 (한국외대 수학과 학생회 SNS 사진)
               </p>

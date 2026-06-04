@@ -1,14 +1,15 @@
 import { useNavigate } from "react-router-dom";
 import { FaUsers } from "react-icons/fa";
-import UMCCard from "./components/UMCCard";
-import UMC10thCard from "./components/UMC10thCard";
-import CouncilCard from "./components/CouncilCard";
-import CSSpringBoot from "./components/CSSpringBoot";
-import CodingBlogCard from "./components/CodingBlogCard";
+import { ACTIVITIES } from "../../data/activities.data";
+import ActivityCard from "./components/ActivityCard";
 import ContinuousCard from "./components/ContinuousCard";
 
 export default function Activities() {
   const navigate = useNavigate();
+
+  const sorted = [...ACTIVITIES].sort((a, b) =>
+    b.sortDate.localeCompare(a.sortDate)
+  );
 
   return (
     <div className="flex flex-col min-h-full px-6 md:px-12 pb-12 pt-6 md:pt-12 select-none">
@@ -23,53 +24,18 @@ export default function Activities() {
       </div>
 
       <div className="animate-fade-in-up grid grid-cols-1 lg:grid-cols-2 gap-6 pb-10">
-        {[
-          {
-            id: "umc",
-            date: "2025.09",
-            component: (
-              <UMCCard onClick={() => navigate("/activities/umc")} />
-            ),
-          },
-          {
-            id: "umc10",
-            date: "2026.02",
-            component: (
-              <UMC10thCard onClick={() => navigate("/activities/umc10")} />
-            ),
-          },
-          {
-            id: "springboot",
-            date: "2026.03",
-            component: (
-              <CSSpringBoot onClick={() => navigate("/activities/springboot")} />
-            ),
-          },
-          {
-            id: "council",
-            date: "2023.03",
-            component: (
-              <CouncilCard onClick={() => navigate("/activities/council")} />
-            ),
-          },
-          {
-            id: "mathblog",
-            date: "2022.01",
-            component: (
-              <CodingBlogCard onClick={() => navigate("/activities/mathblog")} />
-            ),
-          },
-        ]
-          .sort((a, b) => b.date.localeCompare(a.date))
-          .map((activity) => (
-            <div
-              key={activity.id}
-              className="h-full transform transition duration-300 hover:-translate-y-1"
-            >
-              {activity.component}
-            </div>
-          ))}
-
+        {sorted.map((activity, index) => (
+          <div
+            key={activity.id}
+            className="h-full transform transition duration-300 hover:-translate-y-1"
+          >
+            <ActivityCard
+              activity={activity}
+              onClick={() => navigate(`/activities/${activity.id}`)}
+              animationDelay={`${(index + 1) * 100}ms`}
+            />
+          </div>
+        ))}
         <div className="h-full transform transition duration-300 hover:-translate-y-1">
           <ContinuousCard />
         </div>

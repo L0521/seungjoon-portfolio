@@ -58,11 +58,12 @@ export default function ProovyDetail() {
             </p>
 
             {/* 메인 로고 섹션 */}
-            <div className="py-8">
+            <div className="flex items-center justify-center py-8 min-h-[120px] bg-gray-50 rounded-2xl">
               <img
                 src={proovyLogo}
                 alt="Proovy Main Logo"
-                className="w-70 mx-auto object-contain transform"
+                className="w-70 mx-auto object-contain"
+                decoding="async"
               />
             </div>
 
@@ -107,11 +108,13 @@ export default function ProovyDetail() {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-3">
-              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow bg-gray-100 aspect-video">
                 <img
                   src={loginImg}
                   alt="Login Page"
-                  className="w-full h-auto"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <p className="text-center text-sm font-bold text-gray-500">
@@ -119,11 +122,13 @@ export default function ProovyDetail() {
               </p>
             </div>
             <div className="flex flex-col gap-3">
-              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-md transition-shadow bg-gray-100 aspect-video">
                 <img
                   src={priceImg}
                   alt="Pricing Page"
-                  className="w-full h-auto"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <p className="text-center text-sm font-bold text-gray-500">
@@ -482,11 +487,13 @@ export default function ProovyDetail() {
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-2">
             <div className="flex flex-col gap-4">
-              <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-lg hover:shadow-xl transition-all hover:scale-[1.01]">
+              <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-lg hover:shadow-xl transition-all hover:scale-[1.01] bg-gray-100 aspect-video">
                 <img
                   src={loginImg}
                   alt="Login Page"
-                  className="w-full h-auto"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="flex items-center gap-2 px-2">
@@ -497,11 +504,13 @@ export default function ProovyDetail() {
               </div>
             </div>
             <div className="flex flex-col gap-4">
-              <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-lg hover:shadow-xl transition-all hover:scale-[1.01]">
+              <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-lg hover:shadow-xl transition-all hover:scale-[1.01] bg-gray-100 aspect-video">
                 <img
                   src={priceImg}
                   alt="Pricing Page"
-                  className="w-full h-auto"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="flex items-center gap-2 px-2">
