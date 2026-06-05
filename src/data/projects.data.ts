@@ -2,9 +2,26 @@ import type { Project } from "../types/project.types";
 import PortfolioWebsiteDetail from "../pages/projects/components/details/PortfolioWebsiteDetail";
 import ProovyDetail from "../pages/projects/components/details/ProovyDetail";
 import HarangDetail from "../pages/projects/components/details/HarangDetail";
+import KkeutmwoDetail from "../pages/projects/components/details/KkeutmwoDetail";
 import proovyLogo from "../assets/Projects/Proovy/logo.png";
 
 export const PROJECTS: Project[] = [
+  {
+    id: "kkeutmwo",
+    title: "끝뭐",
+    period: "2026.05 ~",
+    description:
+      '"오늘 끝나고 뭐할까?"라는 결정 피로를 해소하는 시간 기반 활동 추천 앱. 기획·디자인·개발 전 과정을 혼자 진행한 1인 풀스택 프로젝트로, iOS·Android 동시 출시를 목표로 개발 중입니다.',
+    techStack: [
+      { name: "React Native", colorClass: "bg-cyan-50 text-cyan-600" },
+      { name: "TypeScript", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "Supabase", colorClass: "bg-emerald-50 text-emerald-600" },
+      { name: "Zustand", colorClass: "bg-purple-50 text-purple-600" },
+    ],
+    sortDate: "2026.05",
+    status: "in-progress",
+    DetailComponent: KkeutmwoDetail,
+  },
   {
     id: "harang",
     title: "하랑",
@@ -23,9 +40,9 @@ export const PROJECTS: Project[] = [
   {
     id: "proovy",
     title: "Proovy",
-    period: "2025.12 ~",
+    period: "2025.12 ~ 2026.02",
     description:
-      "UMC에서 시작한 수학 AI 튜터 웹 서비스. 랜딩, 인증, 요금제 등 핵심 페이지의 프론트엔드를 담당했으며, 현재 6월 출시를 앞두고 유지보수를 이어가고 있습니다.",
+      "UMC에서 시작한 수학 AI 튜터 웹 서비스. 랜딩, 인증, 요금제 등 핵심 페이지의 프론트엔드를 담당했으며, 현재도 출시를 앞두고 유지보수를 이어가고 있습니다.",
     techStack: [
       { name: "React", colorClass: "bg-blue-50 text-blue-600" },
       { name: "TypeScript", colorClass: "bg-blue-50 text-blue-600" },

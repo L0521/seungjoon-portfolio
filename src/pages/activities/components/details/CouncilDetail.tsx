@@ -12,7 +12,7 @@ export default function CouncilDetail() {
         </div>
         <div className="flex items-center gap-2 mt-2">
           <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">
-            Period
+            Term
           </span>
           <p className="text-sm text-gray-500">2023.03 ~ 2023.12</p>
         </div>

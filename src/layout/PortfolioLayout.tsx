@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from "react-router-dom";
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import Nav from "./Nav";
 import Contact from "./Contact";
 import profileImg from "../assets/profile.jpeg";
@@ -7,7 +7,6 @@ import profileImg from "../assets/profile.jpeg";
 export default function PortfolioLayout() {
   const { pathname } = useLocation();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [profileLoaded, setProfileLoaded] = useState(false);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0, behavior: "instant" });
@@ -19,19 +18,13 @@ export default function PortfolioLayout() {
         {/* --- 왼쪽 영역 사이드바 --- */}
         <div className="w-full md:w-[340px] shrink-0 flex flex-col p-6 md:p-10 bg-gray-50 h-auto md:h-full hidden md:flex border-r border-gray-100 justify-between">
           <div>
-            <div
-              className={`relative w-full aspect-[3/4] bg-gray-300 rounded-2xl overflow-hidden shadow-sm border border-gray-200 mb-6 md:mb-8 select-none transition-opacity duration-300 ${
-                profileLoaded ? "opacity-100" : "opacity-0"
-              }`}
-            >
+            <div className="relative w-full aspect-[3/4] bg-gray-300 rounded-2xl overflow-hidden shadow-sm border border-gray-200 mb-6 md:mb-8 select-none animate-fade-in">
               <img
                 src={profileImg}
                 alt="Profile"
                 className="w-full h-full object-cover"
                 fetchPriority="high"
                 decoding="sync"
-                onLoad={() => setProfileLoaded(true)}
-                onError={() => setProfileLoaded(true)}
               />
               <div className="absolute inset-0 bg-black/25 pointer-events-none" aria-hidden="true" />
             </div>
