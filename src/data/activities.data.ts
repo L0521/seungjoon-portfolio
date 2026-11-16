@@ -5,8 +5,8 @@ import {
   FaLeaf,
   FaUserFriends,
   FaPenNib,
-  FaCrown,
   FaRocket,
+  FaUsersCog,
 } from "react-icons/fa";
 import UMCDetail from "../pages/activities/components/details/UMCDetail";
 import UMC10thDetail from "../pages/activities/components/details/UMC10thDetail";
@@ -28,8 +28,8 @@ export const ACTIVITIES: Activity[] = [
       { name: "Organization", colorClass: "bg-gray-100 text-gray-700" },
       { name: "Community", colorClass: "bg-gray-100 text-gray-700" },
     ],
-    icon: FaCrown,
-    iconClass: "text-amber-500",
+    icon: FaUsersCog,
+    iconClass: "text-purple-500",
     accentColor: "purple",
     sortDate: "2026.09",
     DetailComponent: UMC11thDetail,
