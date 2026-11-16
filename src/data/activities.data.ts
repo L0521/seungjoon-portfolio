@@ -6,6 +6,7 @@ import {
   FaUserFriends,
   FaPenNib,
   FaCrown,
+  FaRocket,
 } from "react-icons/fa";
 import UMCDetail from "../pages/activities/components/details/UMCDetail";
 import UMC10thDetail from "../pages/activities/components/details/UMC10thDetail";
@@ -13,12 +14,13 @@ import UMC11thDetail from "../pages/activities/components/details/UMC11thDetail"
 import CouncilDetail from "../pages/activities/components/details/CouncilDetail";
 import CSSpringBootDetail from "../pages/activities/components/details/CSSpringBootDetail";
 import CodingBlogDetail from "../pages/activities/components/details/CodingBlogDetail";
+import StartupDetail from "../pages/activities/components/details/StartupDetail";
 
 export const ACTIVITIES: Activity[] = [
   {
     id: "umc11",
     title: "UMC 11th HUFS President",
-    period: "2026.09 ~",
+    period: "2026.09 ~ 2027.02",
     description:
       "대학생 연합 IT 동아리 UMC 11기에서 한국외대 회장으로 활동하며, 파트 간 협업과 구성원 성장을 위한 캠퍼스 운영을 총괄하고 있습니다.",
     tags: [
@@ -31,6 +33,22 @@ export const ACTIVITIES: Activity[] = [
     accentColor: "purple",
     sortDate: "2026.09",
     DetailComponent: UMC11thDetail,
+  },
+  {
+    id: "startup",
+    title: "HUFS Start-up Platform",
+    period: "2026.09 ~ 2027.02",
+    description:
+      "교내 학생창업팀으로 선정되어 PLIMAP을 창업 아이템으로 준비하고 있습니다. 경쟁 서비스 분석과 실사용 검증을 중심으로 사업화를 기획하고 있습니다.",
+    tags: [
+      { name: "Startup", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "Business Planning", colorClass: "bg-blue-50 text-blue-600" },
+    ],
+    icon: FaRocket,
+    iconClass: "text-blue-500",
+    accentColor: "blue",
+    sortDate: "2026.09",
+    DetailComponent: StartupDetail,
   },
   {
     id: "umc10",

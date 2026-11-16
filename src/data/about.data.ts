@@ -1,4 +1,4 @@
-import type { Career, TechStackGroup } from "../types/about.types";
+import type { Award, Career, TechStackGroup } from "../types/about.types";
 
 export const CAREERS: Career[] = [
   {
@@ -91,5 +91,24 @@ export const TECH_STACK: TechStackGroup[] = [
       "Jest",
     ],
     primary: false,
+  },
+];
+
+export const AWARDS: Award[] = [
+  {
+    title: "최우수상",
+    event: "2026 한국경영학회 추계학술대회 대학(원)생 논문 경진대회",
+    date: "2026.11.11",
+    details: [
+      "「디지털 결제 플랫폼 확산은 오프라인 상권의 집적효과를 약화시키는가?」 공동연구",
+      "본선 6팀 중 유일한 학부생 팀",
+      "선행연구 검토와 기존 연구와의 차별점 정리 담당, 본선 팀 대표 발표",
+    ],
+  },
+  {
+    title: "운영진 공로증",
+    event: "University MakeUs Challenge 10기",
+    date: "2026.08.22",
+    details: ["한국외대 Web 파트장"],
   },
 ];

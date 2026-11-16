@@ -50,6 +50,9 @@ export default function CSSpringBootDetail() {
                 <strong>Dependency Injection, AOP</strong> 등 핵심 개념을 실습
                 위주로 공부했습니다.
               </p>
+              <p className="text-green-800 text-sm leading-relaxed mt-2">
+                학습한 내용은 <strong>하랑</strong> 백엔드에 적용했습니다.
+              </p>
             </div>
           </div>
         </div>

@@ -1,32 +1,41 @@
 import {
   FaCheckCircle,
   FaCrown,
+  FaHandshake,
   FaNetworkWired,
-  FaSeedling,
   FaUsers,
 } from "react-icons/fa";
 
 const responsibilities = [
   {
     icon: <FaNetworkWired className="text-blue-500" />,
-    title: "운영 체계와 공지 채널 정비",
-    tags: ["Operations", "Communication"],
-    description:
-      "중앙 공지는 Discord를 원본으로 유지하면서 한국외대 구성원에게는 카카오톡으로도 같은 내용을 전달해 공지 누락을 줄이고, 운영진·파트별 역할과 전달 기준을 정리했습니다.",
+    title: "운영",
+    tags: ["Operations", "Administration"],
+    items: [
+      "운영진 6명과 행사기획·회계·챌린저 관리로 역할 분담",
+      "동아리 등록, 행사허가원, 활동보고서 등 학교 행정 담당",
+      "중앙 공지는 Discord를 기준으로 두고, 교내 구성원에게는 카카오톡으로도 함께 전달",
+      "전원이 모이기 어려운 안건은 초안을 공유해 비동기로 의견을 받고, 필요한 안건만 전체회의에서 결정",
+    ],
   },
   {
     icon: <FaUsers className="text-purple-500" />,
-    title: "신규 부원 온보딩과 세션 운영",
-    tags: ["Onboarding", "Education"],
-    description:
-      "교내 OT를 진행하고 첫 세션에서 Git·GitHub와 바이브 코딩을 다뤘습니다. 신규 부원이 이후 스터디와 프로젝트에 자연스럽게 참여할 수 있도록 활동 흐름과 기본 협업 방식을 안내했습니다.",
+    title: "리크루팅 · 온보딩",
+    tags: ["Recruiting", "Onboarding"],
+    items: [
+      "11기 모집 홍보물 제작과 추가모집 진행",
+      "외대 UMC 로고 리뉴얼",
+      "OT와 신규 부원 세션 3회 운영 (Git 협업 / 다직군 협업 / AI로 MVP 구체화), 2회차 직접 진행",
+    ],
   },
   {
-    icon: <FaSeedling className="text-green-500" />,
-    title: "참여 가능한 의사결정 구조",
-    tags: ["Alignment", "Async"],
-    description:
-      "전원이 동시에 모이기 어려울 때는 핵심 인원이 초안을 만들고 단체 채팅에서 비동기로 의견을 받은 뒤, 꼭 필요한 안건만 짧은 전체회의로 다루는 방식으로 운영 속도와 참여 기회를 함께 확보합니다.",
+    icon: <FaHandshake className="text-green-500" />,
+    title: "대외",
+    tags: ["Collaboration", "Hackathon"],
+    items: [
+      "4개 대학 연합 지부 참가자 약 100명, 13개 팀 편성을 위한 학교별 인원 조율",
+      "5개 대학(동국대·동덕여대·숭실대·단국대·한국외대) 공동 주관 해커톤(2027.01) 기획 중",
+    ],
   },
 ];
 
@@ -44,7 +53,7 @@ export default function UMC11thDetail() {
           <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">
             Period
           </span>
-          <p className="text-sm text-gray-500">2026.09 ~</p>
+          <p className="text-sm text-gray-500">2026.09 ~ 2027.02</p>
         </div>
       </div>
 
@@ -53,31 +62,20 @@ export default function UMC11thDetail() {
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
             📌 활동 개요
           </h3>
-          <div className="flex flex-col gap-4">
-            <p className="text-lg">
-              대학생 연합 IT 동아리 UMC 11기에서{" "}
-              <strong>한국외대 회장</strong>을 맡아 캠퍼스 운영을 총괄하고
-              있습니다. 9기 Web 챌린저와 10기 Web 파트장으로 쌓은 경험을
-              바탕으로, 이번에는 한 파트를 넘어 모든 구성원이 함께 성장할 수
-              있는 운영 방식을 고민하고 실행합니다.
-            </p>
-            <div className="bg-amber-50 p-5 rounded-xl border border-amber-100">
-              <p className="text-sm text-amber-900 leading-relaxed">
-                회장의 역할을 정답을 제시하는 사람이 아니라, 각 파트와 구성원이
-                좋은 결정을 내릴 수 있도록{" "}
-                <strong>방향과 환경을 만드는 사람</strong>으로 정의하고
-                있습니다.
-              </p>
-            </div>
-          </div>
+          <p className="text-lg">
+            대학생 연합 IT 동아리 UMC 11기에서 정회원 25명의 투표로{" "}
+            <strong>한국외대 회장</strong>에 선출되어 캠퍼스 운영을 총괄하고
+            있습니다. 9기 Web 챌린저, 10기 Web 파트장에 이어 이번 기수에는
+            운영 전반을 맡았습니다.
+          </p>
         </section>
 
         <section>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-yellow-500 pl-3">
-            💡 주요 역할 & 운영 방향
+            💡 주요 역할
           </h3>
           <div className="grid grid-cols-1 gap-5">
-            {responsibilities.map(({ icon, title, tags, description }) => (
+            {responsibilities.map(({ icon, title, tags, items }) => (
               <article
                 key={title}
                 className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm hover:border-yellow-400 transition-colors"
@@ -98,36 +96,16 @@ export default function UMC11thDetail() {
                     ))}
                   </div>
                 </div>
-                <p className="text-sm text-gray-600">{description}</p>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  {items.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <FaCheckCircle className="mt-1 shrink-0 text-xs text-gray-300" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-purple-500 pl-3">
-            🚀 현재의 고민
-          </h3>
-          <div className="bg-purple-50 border border-purple-100 rounded-xl p-5">
-            <ul className="space-y-3 text-sm text-purple-900">
-              <li className="flex gap-2">
-                <FaCheckCircle className="mt-1 shrink-0 text-purple-500" />
-                모든 사람이 같은 회의에 참석하는 것보다, 모두에게 의견을 낼
-                기회가 있었는지와 결정 과정이 기록으로 남는지를 중요하게
-                생각합니다.
-              </li>
-              <li className="flex gap-2">
-                <FaCheckCircle className="mt-1 shrink-0 text-purple-500" />
-                전체 공지가 필요한 문제와 개인에게 전달해야 할 피드백을 구분해,
-                구성원이 공개적으로 지적받는 느낌 없이 기준을 명확하게
-                전달하려고 합니다.
-              </li>
-              <li className="flex gap-2">
-                <FaCheckCircle className="mt-1 shrink-0 text-purple-500" />
-                단기적인 행사 완수뿐 아니라 다음 기수에도 이어질 수 있는 운영
-                기준과 문화를 남기는 것을 목표로 합니다.
-              </li>
-            </ul>
           </div>
         </section>
       </div>
