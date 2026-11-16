@@ -1,47 +1,7 @@
 import { useState } from "react";
+import { CAREERS, TECH_STACK } from "../../data/about.data";
 
-const careers = [
-  {
-    title: "University MakeUs Challenge HUFS 11th President",
-    period: "2026.09 — 현재",
-    active: true,
-  },
-  {
-    title: "University MakeUs Challenge HUFS 10th Web Leader",
-    period: "2026.03 — 2026.08",
-    active: false,
-  },
-  {
-    title: "Spring Boot Study 1기",
-    period: "2026.03 — 2026.06",
-    active: false,
-  },
-  {
-    title: "University MakeUs Challenge HUFS 9th Web Challenger",
-    period: "2025.09 — 2026.02",
-    active: false,
-  },
-  {
-    title: "대한민국 육군 병장 만기전역",
-    period: "2024.03 — 2025.09",
-    active: false,
-  },
-  {
-    title: "직무 역량 강화 스터디",
-    period: "2023.05 — 현재",
-    active: true,
-  },
-  {
-    title: "수학과 1학년 과대표",
-    period: "2023.03 — 2023.12",
-    active: false,
-  },
-  {
-    title: "한국외국어대학교 수학과 · 컴퓨터공학부(이중)",
-    period: "2023.03 — 현재",
-    active: true,
-  },
-];
+const PAGE_COUNT = 3;
 
 export default function AboutMe() {
   const [page, setPage] = useState(0);
@@ -99,9 +59,9 @@ export default function AboutMe() {
                 를 더하겠습니다.
               </p>
             </div>
-          ) : (
+          ) : page === 1 ? (
             <div className="flex flex-col gap-3">
-              {careers.map((item, i) => (
+              {CAREERS.map((item, i) => (
                 <div key={i} className="flex gap-4 items-center">
                   <span
                     className="whitespace-nowrap text-xs min-w-[140px]"
@@ -111,6 +71,22 @@ export default function AboutMe() {
                   </span>
                   <span className="text-sm text-gray-800 font-medium leading-snug">
                     {item.title}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-col gap-3">
+              {TECH_STACK.map((group) => (
+                <div key={group.label} className="flex gap-4 items-baseline">
+                  <span
+                    className="whitespace-nowrap text-xs min-w-[140px]"
+                    style={{ color: group.primary ? "#2563eb" : "#9ca3af" }}
+                  >
+                    {group.label}
+                  </span>
+                  <span className="text-sm text-gray-800 font-medium leading-snug">
+                    {group.items.join(" · ")}
                   </span>
                 </div>
               ))}
@@ -186,24 +162,20 @@ export default function AboutMe() {
 
         {/* 페이지 네비게이션 dots — 키워드 섹션 맨 아래 */}
         <button
-          onClick={() => setPage((p) => 1 - p)}
-          aria-label="페이지 전환"
+          onClick={() => setPage((p) => (p + 1) % PAGE_COUNT)}
+          aria-label={`다음 페이지 (${page + 1}/${PAGE_COUNT})`}
           className="flex justify-center items-center gap-1 pt-5 cursor-pointer focus:outline-none self-center"
         >
-          <span
-            className="w-2 h-2 rounded-full transition-all duration-300 block"
-            style={{
-              background: page === 0 ? "#2563eb" : "transparent",
-              border: page === 0 ? "none" : "2px solid #93c5fd",
-            }}
-          />
-          <span
-            className="w-2 h-2 rounded-full transition-all duration-300 block"
-            style={{
-              background: page === 1 ? "#2563eb" : "transparent",
-              border: page === 1 ? "none" : "2px solid #93c5fd",
-            }}
-          />
+          {Array.from({ length: PAGE_COUNT }, (_, i) => (
+            <span
+              key={i}
+              className="w-2 h-2 rounded-full transition-all duration-300 block"
+              style={{
+                background: page === i ? "#2563eb" : "transparent",
+                border: page === i ? "none" : "2px solid #93c5fd",
+              }}
+            />
+          ))}
         </button>
       </div>
     </div>
