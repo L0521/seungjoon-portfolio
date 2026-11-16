@@ -1,6 +1,11 @@
 import { memo } from "react";
 import { FaChevronRight } from "react-icons/fa";
-import type { Project } from "../../../types/project.types";
+import type { Project, ProjectStatus } from "../../../types/project.types";
+
+const STATUS_BADGE: Partial<Record<ProjectStatus, string>> = {
+  launching: "출시 임박",
+  upcoming: "출시 예정",
+};
 
 interface ProjectCardProps {
   project: Project;
@@ -37,11 +42,11 @@ const ProjectCard = memo(function ProjectCard({
               </h3>
             )}
 
-            {/* 출시 임박 뱃지만 표시 */}
-            {project.status === "launching" && (
+            {/* 출시 임박 / 출시 예정 뱃지만 표시 */}
+            {project.status && STATUS_BADGE[project.status] && (
               <span className="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-orange-600 border border-orange-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-                출시 임박
+                {STATUS_BADGE[project.status]}
               </span>
             )}
           </div>

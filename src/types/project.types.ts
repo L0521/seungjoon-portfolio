@@ -5,7 +5,11 @@ export interface TechBadge {
   colorClass: string;
 }
 
-export type ProjectStatus = "in-progress" | "launching" | "completed";
+export type ProjectStatus =
+  | "in-progress"
+  | "upcoming"
+  | "launching"
+  | "completed";
 
 export interface Project {
   id: string;

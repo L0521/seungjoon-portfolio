@@ -30,15 +30,16 @@ export const PROJECTS: Project[] = [
     title: "PLIMAP",
     period: "2026.06 ~",
     description:
-      "지도 위 장소에 어울리는 음악을 핀으로 공유하는 위치 기반 서비스입니다. 메인 지도와 핀 상호작용을 중심으로 프론트엔드를 개발했으며, 현재 유지보수와 앱 전환을 위한 리팩터링을 준비하고 있습니다.",
+      "장소에 곡을 핀으로 남기고, 지도에서 다른 사람이 남긴 곡을 발견하는 위치 기반 음악 서비스입니다. React Native 앱으로 리팩토링 중이며, 2026년 12월 출시 예정입니다.",
     techStack: [
       { name: "React", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "React Native", colorClass: "bg-cyan-50 text-cyan-600" },
       { name: "TypeScript", colorClass: "bg-blue-50 text-blue-600" },
       { name: "Google Maps", colorClass: "bg-red-50 text-red-600" },
-      { name: "TanStack Query", colorClass: "bg-orange-50 text-orange-600" },
     ],
-    sortDate: "2026.07",
-    status: "in-progress",
+    // 시작월(2026.06)보다 늦게 잡아 대표 프로젝트로 목록 맨 위에 노출
+    sortDate: "2026.09",
+    status: "upcoming",
     thumbnail: plimapLogo,
     DetailComponent: PlimapDetail,
   },
