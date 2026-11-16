@@ -53,17 +53,19 @@ export const TECH_STACK: TechStackGroup[] = [
   {
     label: "Frontend",
     items: ["HTML5", "CSS3", "JavaScript", "React"],
-    primary: true,
   },
-  { label: "Language", items: ["TypeScript"], primary: true },
-  { label: "State", items: ["Zustand", "Context API"], primary: true },
-  { label: "Data Fetching", items: ["TanStack Query"], primary: true },
+  { label: "Language", items: ["TypeScript"] },
+  { label: "State", items: ["Zustand", "Context API"] },
+  { label: "Data Fetching", items: ["TanStack Query"] },
   {
     label: "Map & API",
-    items: ["Google Maps JavaScript API", "react-native-maps", "Kakao Local API"],
-    primary: true,
+    items: [
+      "Google Maps JavaScript API",
+      "react-native-maps",
+      "Kakao Local API",
+    ],
   },
-  { label: "Backend (Sub)", items: ["Java", "Spring Boot"], primary: false },
+  { label: "Backend (Sub)", items: ["Java", "Spring Boot"] },
   {
     label: "Mobile (Sub)",
     items: [
@@ -72,7 +74,6 @@ export const TECH_STACK: TechStackGroup[] = [
       "NativeWind",
       "React Navigation",
     ],
-    primary: false,
   },
   {
     label: "Tools",
@@ -90,7 +91,6 @@ export const TECH_STACK: TechStackGroup[] = [
       "AWS",
       "Jest",
     ],
-    primary: false,
   },
 ];
 

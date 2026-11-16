@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CAREERS, TECH_STACK } from "../../data/about.data";
+import { getTechColor } from "../../data/techColors";
 
 const TABS = ["소개", "경력", "스택"];
 
@@ -7,12 +8,12 @@ const KEYWORDS = [
   {
     label: "Main Focus",
     items: ["React", "TypeScript", "Spring Boot"],
-    chipClass: "bg-gray-100 text-gray-800",
+    chipClass: null,
   },
   {
     label: "Experience",
     items: ["Python", "C / C++", "Swift", "C#", "Arduino"],
-    chipClass: "bg-gray-100 text-gray-500",
+    chipClass: null,
   },
   {
     label: "Strength",
@@ -69,7 +70,7 @@ function IntroPanel() {
               {items.map((item) => (
                 <span
                   key={item}
-                  className={`px-3 py-1 rounded-full text-sm font-medium ${chipClass}`}
+                  className={`px-3 py-1 rounded-full text-sm font-medium ${chipClass ?? getTechColor(item)}`}
                 >
                   {item}
                 </span>
@@ -111,7 +112,7 @@ function CareerPanel() {
   );
 }
 
-// 스택 — 소개 탭의 키워드와 같은 칩 형태. 주력 스택은 진하게, 보조·도구는 옅게
+// 스택 — 소개 탭의 키워드와 같은 칩 형태. 색은 기술별로 techColors에서 가져온다
 function StackPanel() {
   return (
     <div className="flex flex-col gap-3">
@@ -127,9 +128,7 @@ function StackPanel() {
             {group.items.map((item) => (
               <span
                 key={item}
-                className={`px-3 py-1 rounded-full text-sm font-medium bg-gray-100 ${
-                  group.primary ? "text-gray-800" : "text-gray-500"
-                }`}
+                className={`px-3 py-1 rounded-full text-sm font-medium ${getTechColor(item)}`}
               >
                 {item}
               </span>
