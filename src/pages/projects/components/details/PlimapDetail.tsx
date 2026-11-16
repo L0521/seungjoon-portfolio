@@ -170,7 +170,7 @@ const stackGroups = [
   },
   {
     label: "APP",
-    gridClass: "sm:grid-cols-3 lg:grid-cols-9",
+    gridClass: "sm:grid-cols-3 lg:grid-cols-5",
     items: [
       [
         <SiReact key="rn" className="text-3xl text-sky-500" />,
