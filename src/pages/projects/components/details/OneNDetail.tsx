@@ -53,7 +53,7 @@ export default function OneNDetail() {
       <div className="flex flex-col gap-12 text-gray-700 leading-relaxed break-keep">
         <section>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 프로젝트 개요
+            프로젝트 개요
           </h3>
           <div className="flex flex-col gap-4">
             <p className="text-lg">
@@ -81,8 +81,8 @@ export default function OneNDetail() {
         </section>
 
         <section>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-yellow-500 pl-3">
-            💡 담당 영역
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            담당 영역
           </h3>
           <div className="grid grid-cols-1 gap-5">
             {contributions.map(({ icon, title, tags, description }) => (
@@ -113,8 +113,8 @@ export default function OneNDetail() {
         </section>
 
         <section>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-green-500 pl-3">
-            🛠 기술 스택
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            기술 스택
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
@@ -154,8 +154,8 @@ export default function OneNDetail() {
         </section>
 
         <section>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-purple-500 pl-3">
-            🚀 Growth Point
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            Growth Point
           </h3>
           <div className="bg-purple-50 border border-purple-100 rounded-xl p-5">
             <ul className="space-y-3 text-sm text-purple-900">

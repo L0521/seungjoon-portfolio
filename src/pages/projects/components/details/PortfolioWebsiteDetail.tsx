@@ -19,7 +19,7 @@ export default function PortfolioWebsiteDetail() {
         {/* 프로젝트 개요 */}
         <div>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 프로젝트 개요
+            프로젝트 개요
           </h3>
 
           <div className="flex flex-col gap-4">
@@ -50,8 +50,8 @@ export default function PortfolioWebsiteDetail() {
 
         {/* 기술 스택 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-green-500 pl-3">
-            🛠 사용 기술 및 선정 이유
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            사용 기술 및 선정 이유
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -132,8 +132,8 @@ export default function PortfolioWebsiteDetail() {
 
         {/* 트러블 슈팅 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-red-500 pl-3">
-            🔥 트러블 슈팅 (Troubleshooting)
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            트러블 슈팅 (Troubleshooting)
           </h3>
 
           <div className="flex flex-col gap-6">
@@ -233,8 +233,8 @@ export default function PortfolioWebsiteDetail() {
 
         {/* 지속적인 유지보수 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-indigo-500 pl-3">
-            🔄 지속적인 유지보수
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            지속적인 유지보수
           </h3>
 
           <div className="bg-gradient-to-br from-blue-50 via-indigo-50 to-slate-50 p-6 rounded-2xl border border-indigo-100 shadow-sm">

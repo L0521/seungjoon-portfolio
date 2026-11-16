@@ -24,9 +24,9 @@ export const ACTIVITIES: Activity[] = [
     description:
       "대학생 연합 IT 동아리 UMC 11기에서 한국외대 회장으로 활동하며, 파트 간 협업과 구성원 성장을 위한 캠퍼스 운영을 총괄하고 있습니다.",
     tags: [
-      { name: "Leadership", colorClass: "bg-blue-50 text-blue-600" },
-      { name: "Organization", colorClass: "bg-purple-50 text-purple-700" },
-      { name: "Community", colorClass: "bg-green-50 text-green-700" },
+      { name: "Leadership", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Organization", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Community", colorClass: "bg-gray-100 text-gray-700" },
     ],
     icon: FaCrown,
     iconClass: "text-amber-500",
@@ -41,8 +41,8 @@ export const ACTIVITIES: Activity[] = [
     description:
       "교내 학생창업팀으로 선정되어 PLIMAP을 창업 아이템으로 준비하고 있습니다. 경쟁 서비스 분석과 실사용 검증을 중심으로 사업화를 기획하고 있습니다.",
     tags: [
-      { name: "Startup", colorClass: "bg-blue-50 text-blue-600" },
-      { name: "Business Planning", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "Startup", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Business Planning", colorClass: "bg-gray-100 text-gray-700" },
     ],
     icon: FaRocket,
     iconClass: "text-blue-500",
@@ -57,9 +57,9 @@ export const ACTIVITIES: Activity[] = [
     description:
       "대학생 연합 동아리 UMC 10기에서 Web 파트장으로 활동하며, 워크북 학습 지도 및 코드 리뷰와 피드백을 제공했습니다.",
     tags: [
-      { name: "Leadership", colorClass: "bg-blue-50 text-blue-600" },
-      { name: "Mentoring", colorClass: "bg-blue-50 text-blue-600" },
-      { name: "Team Project", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "Leadership", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Mentoring", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Team Project", colorClass: "bg-gray-100 text-gray-700" },
     ],
     icon: FaLaptopCode,
     iconClass: "text-blue-500",
@@ -74,8 +74,8 @@ export const ACTIVITIES: Activity[] = [
     description:
       "UMC에서 파생된 학술 모임 Spring Boot 1기 스터디에 참여하여 백엔드 개발의 기초와 Java를 공부했습니다.",
     tags: [
-      { name: "Java", colorClass: "bg-green-50 text-green-700" },
-      { name: "Spring Boot", colorClass: "bg-green-50 text-green-700" },
+      { name: "Java", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Spring Boot", colorClass: "bg-gray-100 text-gray-700" },
     ],
     icon: FaLeaf,
     iconClass: "text-green-500",
@@ -90,9 +90,9 @@ export const ACTIVITIES: Activity[] = [
     description:
       "대학생 연합 동아리 UMC 활동으로 워크북 학습 및 지식 아카이빙과 팀 프로젝트를 진행했습니다.",
     tags: [
-      { name: "Self-Study", colorClass: "bg-blue-50 text-blue-600" },
-      { name: "Code Review", colorClass: "bg-blue-50 text-blue-600" },
-      { name: "Team Project", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "Self-Study", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Code Review", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Team Project", colorClass: "bg-gray-100 text-gray-700" },
     ],
     icon: FaChalkboardTeacher,
     iconClass: "text-blue-500",
@@ -107,9 +107,9 @@ export const ACTIVITIES: Activity[] = [
     description:
       "학과 행사 기획 및 운영, 책임감 있는 예산 관리와 소통을 통해 조직의 목표를 달성했습니다.",
     tags: [
-      { name: "Leadership", colorClass: "bg-green-50 text-green-700" },
-      { name: "Responsibility", colorClass: "bg-green-50 text-green-700" },
-      { name: "Communication", colorClass: "bg-green-50 text-green-700" },
+      { name: "Leadership", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Responsibility", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Communication", colorClass: "bg-gray-100 text-gray-700" },
     ],
     icon: FaUserFriends,
     iconClass: "text-green-500",
@@ -124,9 +124,9 @@ export const ACTIVITIES: Activity[] = [
     description:
       "수학과 연계하여 공부한 내용을 바탕으로 코드를 설명하거나 개발과 관련된 블로그 운영을 하고 있습니다.",
     tags: [
-      { name: "Writing", colorClass: "bg-purple-50 text-purple-700" },
-      { name: "Algorithm", colorClass: "bg-purple-50 text-purple-700" },
-      { name: "Trouble Shooting", colorClass: "bg-purple-50 text-purple-700" },
+      { name: "Writing", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Algorithm", colorClass: "bg-gray-100 text-gray-700" },
+      { name: "Trouble Shooting", colorClass: "bg-gray-100 text-gray-700" },
     ],
     icon: FaPenNib,
     iconClass: "text-purple-500",

@@ -20,7 +20,7 @@ export default function HarangDetail() {
         {/* 프로젝트 개요 */}
         <div>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 프로젝트 개요
+            프로젝트 개요
           </h3>
 
           <div className="flex flex-col gap-4">
@@ -47,8 +47,8 @@ export default function HarangDetail() {
 
         {/* 현재 진행 상황 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-2 border-l-4 border-blue-400 pl-3">
-            🖥 현재 진행 상황
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-2 border-l-4 border-blue-500 pl-3">
+            현재 진행 상황
           </h3>
           <p className="text-sm text-gray-500 mb-5">
             디자이너와 협업하여 구현된 메인 페이지 화면입니다.
@@ -87,8 +87,8 @@ export default function HarangDetail() {
 
         {/* 기술 스택 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-green-500 pl-3">
-            🛠 사용 기술 및 선정 이유
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            사용 기술 및 선정 이유
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

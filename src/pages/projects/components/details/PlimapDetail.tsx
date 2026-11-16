@@ -259,7 +259,7 @@ export default function PlimapDetail() {
       <div className="flex flex-col gap-14 break-keep leading-relaxed text-gray-700">
         <section>
           <h3 className="mb-6 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
-            📌 프로젝트 개요
+            프로젝트 개요
           </h3>
           <div className="flex flex-col gap-8">
             <div className="space-y-5">
@@ -302,8 +302,8 @@ export default function PlimapDetail() {
         </section>
 
         <section>
-          <h3 className="mb-7 flex items-center border-l-4 border-lime-400 pl-3 text-xl font-bold text-gray-900">
-            📱 주요 서비스 화면
+          <h3 className="mb-7 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
+            주요 서비스 화면
           </h3>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {screenPreviews.map(({ src, title, description }) => (
@@ -351,8 +351,8 @@ export default function PlimapDetail() {
         </section>
 
         <section>
-          <h3 className="mb-7 flex items-center border-l-4 border-yellow-500 pl-3 text-xl font-bold text-gray-900">
-            💡 담당 영역 및 주요 기여 (Web)
+          <h3 className="mb-7 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
+            담당 영역 및 주요 기여 (Web)
           </h3>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {contributions.map(({ icon, title, tags, items }) => (
@@ -390,8 +390,8 @@ export default function PlimapDetail() {
         </section>
 
         <section>
-          <h3 className="mb-7 flex items-center border-l-4 border-sky-500 pl-3 text-xl font-bold text-gray-900">
-            📲 앱 전환 주요 구현 (React Native)
+          <h3 className="mb-7 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
+            앱 전환 주요 구현 (React Native)
           </h3>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {appImplementations.map(([title, description]) => (
@@ -410,8 +410,8 @@ export default function PlimapDetail() {
         </section>
 
         <section>
-          <h3 className="mb-7 flex items-center border-l-4 border-emerald-500 pl-3 text-xl font-bold text-gray-900">
-            🧭 핵심 사용자 흐름
+          <h3 className="mb-7 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
+            핵심 사용자 흐름
           </h3>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
             {flowSteps.map(([step, title, description], index) => (
@@ -435,8 +435,8 @@ export default function PlimapDetail() {
         </section>
 
         <section>
-          <h3 className="mb-7 flex items-center border-l-4 border-purple-500 pl-3 text-xl font-bold text-gray-900">
-            🛠 기술 선택과 활용
+          <h3 className="mb-7 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
+            기술 선택과 활용
           </h3>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -506,8 +506,8 @@ export default function PlimapDetail() {
         </section>
 
         <section>
-          <h3 className="mb-7 flex items-center border-l-4 border-cyan-500 pl-3 text-xl font-bold text-gray-900">
-            🧩 지도 구조 리팩터링
+          <h3 className="mb-7 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
+            지도 구조 리팩터링
           </h3>
           <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-inner">
             <div className="border-b border-slate-800 px-6 py-4">
@@ -555,8 +555,8 @@ export default function PlimapDetail() {
         </section>
 
         <section>
-          <h3 className="mb-7 flex items-center border-l-4 border-orange-500 pl-3 text-xl font-bold text-gray-900">
-            📦 주요 기술 스택
+          <h3 className="mb-7 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
+            주요 기술 스택
           </h3>
           <div className="flex flex-col gap-6">
             {stackGroups.map(({ label, items, gridClass }) => (
@@ -583,8 +583,8 @@ export default function PlimapDetail() {
         </section>
 
         <section>
-          <h3 className="mb-6 flex items-center border-l-4 border-red-500 pl-3 text-xl font-bold text-gray-900">
-            🔥 트러블 슈팅 (Troubleshooting)
+          <h3 className="mb-6 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
+            트러블 슈팅 (Troubleshooting)
           </h3>
           <div className="flex flex-col gap-6">
             {troubleshooting.map(
@@ -629,8 +629,8 @@ export default function PlimapDetail() {
         </section>
 
         <section>
-          <h3 className="mb-7 flex items-center border-l-4 border-indigo-500 pl-3 text-xl font-bold text-gray-900">
-            🤝 협업과 운영 관점
+          <h3 className="mb-7 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
+            협업과 운영 관점
           </h3>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {[
@@ -665,8 +665,8 @@ export default function PlimapDetail() {
         </section>
 
         <section>
-          <h3 className="mb-6 flex items-center border-l-4 border-purple-500 pl-3 text-xl font-bold text-gray-900">
-            🚀 Growth Point
+          <h3 className="mb-6 flex items-center border-l-4 border-blue-500 pl-3 text-xl font-bold text-gray-900">
+            Growth Point
           </h3>
           <div className="rounded-xl border border-purple-100 bg-purple-50 p-6">
             <ul className="space-y-4 text-sm text-purple-950">

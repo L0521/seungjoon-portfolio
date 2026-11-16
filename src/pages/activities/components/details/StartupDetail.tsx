@@ -28,7 +28,7 @@ export default function StartupDetail() {
       <div className="flex flex-col gap-12 text-gray-700 leading-relaxed break-keep">
         <section>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 활동 개요
+            활동 개요
           </h3>
           <p className="text-lg">
             한국외대 <strong>교내 학생창업팀</strong>으로 선정되어, 팀
@@ -38,8 +38,8 @@ export default function StartupDetail() {
         </section>
 
         <section>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-yellow-500 pl-3">
-            💡 주요 활동
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            주요 활동
           </h3>
           <ul className="flex flex-col gap-3 bg-white p-6 rounded-xl border border-gray-200 shadow-sm text-sm text-gray-600">
             {activities.map((item) => (

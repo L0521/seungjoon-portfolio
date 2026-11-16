@@ -38,7 +38,7 @@ export default function ProovyDetail() {
         {/* 프로젝트 개요 */}
         <div>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 프로젝트 개요
+            프로젝트 개요
           </h3>
 
           <div className="flex flex-col gap-8">
@@ -103,8 +103,8 @@ export default function ProovyDetail() {
 
         {/* 주요 화면 Showcase */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-yellow-500 pl-3">
-            📸 주요 화면 미리보기
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            주요 화면 미리보기
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-3">
@@ -140,8 +140,8 @@ export default function ProovyDetail() {
 
         {/* 🛠 기술 선정 이유 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-green-500 pl-3">
-            🛠 기술 선정 이유 및 전략
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-blue-500 pl-3">
+            기술 선정 이유 및 전략
           </h3>
 
           <div className="grid grid-cols-1 gap-4">
@@ -229,8 +229,8 @@ export default function ProovyDetail() {
 
         {/* 📦 주요 의존성 및 라이브러리 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-purple-500 pl-3">
-            📦 주요 의존성 및 라이브러리
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-blue-500 pl-3">
+            주요 의존성 및 라이브러리
           </h3>
 
           <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
@@ -302,8 +302,8 @@ export default function ProovyDetail() {
 
         {/* 📂 프로젝트 폴더 구조 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-yellow-500 pl-3">
-            📂 아키텍처 및 폴더 구조
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-blue-500 pl-3">
+            아키텍처 및 폴더 구조
           </h3>
           <div className="bg-gray-900 rounded-xl p-8 shadow-inner overflow-hidden border-2 border-gray-800">
             <pre className="text-gray-400 text-sm font-mono leading-relaxed overflow-x-auto selection:bg-blue-500/30">
@@ -324,8 +324,8 @@ export default function ProovyDetail() {
 
         {/* 트러블 슈팅 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-red-500 pl-3">
-            🔥 트러블 슈팅 (Troubleshooting)
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            트러블 슈팅 (Troubleshooting)
           </h3>
 
           <div className="flex flex-col gap-6">
@@ -482,8 +482,8 @@ export default function ProovyDetail() {
 
         {/* 주요 화면 Showcase */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-orange-500 pl-3">
-            📸 주요 화면 미리보기
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-blue-500 pl-3">
+            주요 화면 미리보기
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-2">
             <div className="flex flex-col gap-4">

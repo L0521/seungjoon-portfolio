@@ -60,7 +60,7 @@ export default function UMC11thDetail() {
       <div className="flex flex-col gap-12 text-gray-700 leading-relaxed break-keep">
         <section>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 활동 개요
+            활동 개요
           </h3>
           <p className="text-lg">
             대학생 연합 IT 동아리 UMC 11기에서 정회원 25명의 투표로{" "}
@@ -71,8 +71,8 @@ export default function UMC11thDetail() {
         </section>
 
         <section>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-yellow-500 pl-3">
-            💡 주요 역할
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            주요 역할
           </h3>
           <div className="grid grid-cols-1 gap-5">
             {responsibilities.map(({ icon, title, tags, items }) => (
