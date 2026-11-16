@@ -15,7 +15,7 @@ export default function UMC10thDetail() {
           <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">
             Period
           </span>
-          <p className="text-sm text-gray-500">2026.03 ~</p>
+          <p className="text-sm text-gray-500">2026.03 ~ 2026.08</p>
         </div>
       </div>
 
@@ -30,10 +30,10 @@ export default function UMC10thDetail() {
             <p className="text-lg text-gray-700">
               대학생 연합 IT 동아리{" "}
               <strong>한국외대 UMC 10기 Web 파트장</strong>
-              으로 임명되어 활동하고 있습니다. 이전 기수의 경험을 바탕으로, 신입
+              으로 임명되어 활동했습니다. 이전 기수의 경험을 바탕으로, 신입
               챌린저들의 워크북 학습을 지도하고 매주 정기 세션을 통해 React,
               TypeScript 등 프론트엔드 핵심 기술 스택의 기초를 다질 수 있도록
-              코드 리뷰와 피드백을 제공하고 있습니다.
+              코드 리뷰와 피드백을 제공했습니다.
             </p>
 
             <div className="bg-blue-50 p-5 rounded-xl border border-blue-100">

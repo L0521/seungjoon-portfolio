@@ -1,29 +1,49 @@
 import type { Activity } from "../types/activity.types";
 import {
   FaChalkboardTeacher,
+  FaLaptopCode,
   FaLeaf,
   FaUserFriends,
   FaPenNib,
+  FaCrown,
 } from "react-icons/fa";
 import UMCDetail from "../pages/activities/components/details/UMCDetail";
 import UMC10thDetail from "../pages/activities/components/details/UMC10thDetail";
+import UMC11thDetail from "../pages/activities/components/details/UMC11thDetail";
 import CouncilDetail from "../pages/activities/components/details/CouncilDetail";
 import CSSpringBootDetail from "../pages/activities/components/details/CSSpringBootDetail";
 import CodingBlogDetail from "../pages/activities/components/details/CodingBlogDetail";
 
 export const ACTIVITIES: Activity[] = [
   {
+    id: "umc11",
+    title: "UMC 11th HUFS President",
+    period: "2026.09 ~",
+    description:
+      "대학생 연합 IT 동아리 UMC 11기에서 한국외대 회장으로 활동하며, 파트 간 협업과 구성원 성장을 위한 캠퍼스 운영을 총괄하고 있습니다.",
+    tags: [
+      { name: "Leadership", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "Organization", colorClass: "bg-purple-50 text-purple-700" },
+      { name: "Community", colorClass: "bg-green-50 text-green-700" },
+    ],
+    icon: FaCrown,
+    iconClass: "text-amber-500",
+    accentColor: "purple",
+    sortDate: "2026.09",
+    DetailComponent: UMC11thDetail,
+  },
+  {
     id: "umc10",
     title: "UMC 10th Web Leader",
-    period: "2026.03 ~",
+    period: "2026.03 ~ 2026.08",
     description:
-      "대학생 연합 동아리 UMC 10기에서 Web 파트장으로 활동하며, 워크북 학습 지도 및 코드 리뷰와 피드백을 제공하고 있습니다.",
+      "대학생 연합 동아리 UMC 10기에서 Web 파트장으로 활동하며, 워크북 학습 지도 및 코드 리뷰와 피드백을 제공했습니다.",
     tags: [
       { name: "Leadership", colorClass: "bg-blue-50 text-blue-600" },
       { name: "Mentoring", colorClass: "bg-blue-50 text-blue-600" },
       { name: "Team Project", colorClass: "bg-blue-50 text-blue-600" },
     ],
-    icon: FaChalkboardTeacher,
+    icon: FaLaptopCode,
     iconClass: "text-blue-500",
     accentColor: "blue",
     sortDate: "2026.03",

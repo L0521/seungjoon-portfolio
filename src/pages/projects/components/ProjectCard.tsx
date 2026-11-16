@@ -27,7 +27,7 @@ const ProjectCard = memo(function ProjectCard({
               <img
                 src={project.thumbnail}
                 alt={`${project.title} logo`}
-                className="h-7 w-auto object-contain object-left"
+                className={`${project.id === "plimap" ? "h-6" : "h-7"} w-auto object-contain object-left`}
                 loading="lazy"
                 decoding="async"
               />

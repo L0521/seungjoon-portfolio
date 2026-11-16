@@ -2,9 +2,14 @@ import { useState } from "react";
 
 const careers = [
   {
-    title: "University MakeUs Challenge 10기 WEB 파트장",
-    period: "2026.03 — 현재",
+    title: "University MakeUs Challenge HUFS 11th President",
+    period: "2026.09 — 현재",
     active: true,
+  },
+  {
+    title: "University MakeUs Challenge HUFS 10th Web Leader",
+    period: "2026.03 — 2026.08",
+    active: false,
   },
   {
     title: "Spring Boot Study 1기",
@@ -12,7 +17,7 @@ const careers = [
     active: false,
   },
   {
-    title: "University MakeUs Challenge 9기 WEB 파트원",
+    title: "University MakeUs Challenge HUFS 9th Web Challenger",
     period: "2025.09 — 2026.02",
     active: false,
   },
@@ -32,7 +37,7 @@ const careers = [
     active: false,
   },
   {
-    title: "한국외국어대학교 수학과 · 컴퓨터공학부",
+    title: "한국외국어대학교 수학과 · 컴퓨터공학부(이중)",
     period: "2023.03 — 현재",
     active: true,
   },

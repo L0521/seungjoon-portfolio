@@ -3,9 +3,45 @@ import PortfolioWebsiteDetail from "../pages/projects/components/details/Portfol
 import ProovyDetail from "../pages/projects/components/details/ProovyDetail";
 import HarangDetail from "../pages/projects/components/details/HarangDetail";
 import KkeutmwoDetail from "../pages/projects/components/details/KkeutmwoDetail";
+import OneNDetail from "../pages/projects/components/details/OneNDetail";
+import PlimapDetail from "../pages/projects/components/details/PlimapDetail";
 import proovyLogo from "../assets/Projects/Proovy/logo.png";
+import plimapLogo from "../assets/Projects/Plimap/logo.svg";
 
 export const PROJECTS: Project[] = [
+  {
+    id: "one-n",
+    title: "n분의1",
+    period: "2026.07 ~ 2026.09",
+    description:
+      "여행 영수증을 등록하고 항목별 부담자를 지정해 정산하는 서비스입니다. 모바일 중심 UI와 인증·여행방·영수증 API를 구현하며 프론트엔드와 백엔드를 함께 담당했습니다.",
+    techStack: [
+      { name: "React", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "TypeScript", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "Spring Boot", colorClass: "bg-green-50 text-green-600" },
+      { name: "MySQL", colorClass: "bg-orange-50 text-orange-600" },
+    ],
+    sortDate: "2026.08",
+    status: "in-progress",
+    DetailComponent: OneNDetail,
+  },
+  {
+    id: "plimap",
+    title: "PLIMAP",
+    period: "2026.06 ~",
+    description:
+      "지도 위 장소에 어울리는 음악을 핀으로 공유하는 위치 기반 서비스입니다. 메인 지도와 핀 상호작용을 중심으로 프론트엔드를 개발했으며, 현재 유지보수와 앱 전환을 위한 리팩터링을 준비하고 있습니다.",
+    techStack: [
+      { name: "React", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "TypeScript", colorClass: "bg-blue-50 text-blue-600" },
+      { name: "Google Maps", colorClass: "bg-red-50 text-red-600" },
+      { name: "TanStack Query", colorClass: "bg-orange-50 text-orange-600" },
+    ],
+    sortDate: "2026.07",
+    status: "in-progress",
+    thumbnail: plimapLogo,
+    DetailComponent: PlimapDetail,
+  },
   {
     id: "kkeutmwo",
     title: "끝뭐",
