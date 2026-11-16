@@ -105,10 +105,4 @@ export const AWARDS: Award[] = [
       "선행연구 검토와 기존 연구와의 차별점 정리 담당, 본선 팀 대표 발표",
     ],
   },
-  {
-    title: "운영진 공로증",
-    event: "University MakeUs Challenge 10기",
-    date: "2026.08.22",
-    details: ["한국외대 Web 파트장"],
-  },
 ];
