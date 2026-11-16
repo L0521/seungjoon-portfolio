@@ -82,51 +82,60 @@ function IntroPanel() {
   );
 }
 
-// 모바일에서는 라벨 위 · 내용 아래, sm 이상에서는 좌우 2열
-function Row({
-  label,
-  highlighted,
-  children,
-}: {
-  label: string;
-  highlighted: boolean;
-  children: string;
-}) {
-  return (
-    <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-4 sm:items-baseline">
-      <span
-        className={`whitespace-nowrap text-xs sm:min-w-[140px] ${
-          highlighted ? "text-blue-600" : "text-gray-500"
-        }`}
-      >
-        {label}
-      </span>
-      <span className="text-sm text-gray-800 font-medium leading-snug">
-        {children}
-      </span>
-    </div>
-  );
-}
-
+// 경력 — 세로 타임라인. 진행 중인 항목은 파란 점과 날짜로 표시
 function CareerPanel() {
   return (
-    <div className="flex flex-col gap-3">
+    <ol className="relative ml-1.5 border-l border-gray-200">
       {CAREERS.map((item) => (
-        <Row key={item.title} label={item.period} highlighted={item.active}>
-          {item.title}
-        </Row>
+        <li key={item.title} className="relative pb-4 pl-6 last:pb-0">
+          <span
+            className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ${
+              item.active ? "bg-blue-500" : "bg-gray-300"
+            }`}
+          />
+          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+            <span
+              className={`whitespace-nowrap text-xs sm:min-w-[130px] ${
+                item.active ? "font-medium text-blue-600" : "text-gray-500"
+              }`}
+            >
+              {item.period}
+            </span>
+            <span className="text-sm font-medium leading-snug text-gray-800">
+              {item.title}
+            </span>
+          </div>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
 
+// 스택 — 소개 탭의 키워드와 같은 칩 형태. 주력 스택은 진하게, 보조·도구는 옅게
 function StackPanel() {
   return (
     <div className="flex flex-col gap-3">
       {TECH_STACK.map((group) => (
-        <Row key={group.label} label={group.label} highlighted={group.primary}>
-          {group.items.join(" · ")}
-        </Row>
+        <div
+          key={group.label}
+          className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-3"
+        >
+          <span className="text-sm font-bold text-gray-500 uppercase tracking-wider sm:min-w-[140px] sm:pt-1">
+            {group.label}
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <span
+                key={item}
+                className={`px-3 py-1 rounded-full text-sm font-medium bg-gray-100 ${
+                  group.primary ? "text-gray-800" : "text-gray-500"
+                }`}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   );
@@ -140,7 +149,11 @@ export default function AboutMe() {
   return (
     <div className="flex flex-col md:px-12 pb-12 pt-6 md:pt-12 gap-8 break-keep select-none">
       {/* 탭 — 소개 / 경력 / 스택 */}
-      <div role="tablist" aria-label="About 섹션" className="flex gap-5">
+      <div
+        role="tablist"
+        aria-label="About 섹션"
+        className="inline-flex self-start gap-1 rounded-full bg-gray-100 p-1"
+      >
         {TABS.map((label, i) => (
           <button
             key={label}
@@ -148,10 +161,10 @@ export default function AboutMe() {
             role="tab"
             aria-selected={page === i}
             onClick={() => setPage(i)}
-            className={`pb-1 text-sm font-medium border-b-2 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 rounded-sm ${
+            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 ${
               page === i
-                ? "text-gray-900 border-gray-900"
-                : "text-gray-500 border-transparent hover:text-gray-800"
+                ? "bg-white text-gray-900 shadow-sm"
+                : "text-gray-500 hover:text-gray-800"
             }`}
           >
             {label}
