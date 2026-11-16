@@ -1,13 +1,33 @@
 import { useState } from "react";
 import { CAREERS, TECH_STACK } from "../../data/about.data";
 
-const PAGE_COUNT = 3;
+const TABS = ["소개", "경력", "스택"];
 
 export default function AboutMe() {
   const [page, setPage] = useState(0);
 
   return (
     <div className="flex flex-col md:px-12 pb-12 pt-6 md:pt-12 gap-8 break-keep select-none">
+      {/* 탭 — 소개 / 경력 / 스택 */}
+      <div role="tablist" aria-label="About 섹션" className="flex gap-5">
+        {TABS.map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            role="tab"
+            aria-selected={page === i}
+            onClick={() => setPage(i)}
+            className={`pb-1 text-sm font-medium border-b-2 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 rounded-sm ${
+              page === i
+                ? "text-gray-900 border-gray-900"
+                : "text-gray-500 border-transparent hover:text-gray-800"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       {/* 페이지 전환 영역 — min-h로 높이 고정 */}
       <div
         key={page}
@@ -42,9 +62,8 @@ export default function AboutMe() {
               </p>
               <p>
                 수학을 전공하며 문제를 구조적으로 바라보는 습관이 생겼고, 그
-                시각이 코드를 구현할 때도 이어집니다.{" "}
-                <span className="font-bold text-gray-900">왜 이 구조인가</span>
-                를 먼저 고민하며, 유지보수와 확장성을 고려한 설계를 추구합니다.
+                시각이 코드를 구현할 때도 이어집니다. 왜 이 구조인가를 먼저
+                고민하며, 유지보수와 확장성을 고려한 설계를 추구합니다.
               </p>
               <p>
                 단순한 기술적 성장을 넘어, 팀 전체의 흐름을 더 좋게 만드는{" "}
@@ -52,20 +71,20 @@ export default function AboutMe() {
                   '함께 일하고 싶은 동료'
                 </span>
                 를 지향합니다. 책임감 있게 맡은 바를 꼼꼼하게 완수하여, 팀에
-                <span className="font-bold text-gray-900">
-                  {" "}
-                  긍정적인 에너지
-                </span>
-                를 더하겠습니다.
+                긍정적인 에너지를 더하겠습니다.
               </p>
             </div>
           ) : page === 1 ? (
             <div className="flex flex-col gap-3">
               {CAREERS.map((item, i) => (
-                <div key={i} className="flex gap-4 items-center">
+                <div
+                  key={i}
+                  className="flex flex-col gap-0.5 sm:flex-row sm:gap-4 sm:items-center"
+                >
                   <span
-                    className="whitespace-nowrap text-xs min-w-[140px]"
-                    style={{ color: item.active ? "#2563eb" : "#9ca3af" }}
+                    className={`whitespace-nowrap text-xs sm:min-w-[140px] ${
+                      item.active ? "text-blue-600" : "text-gray-500"
+                    }`}
                   >
                     {item.period}
                   </span>
@@ -78,10 +97,14 @@ export default function AboutMe() {
           ) : (
             <div className="flex flex-col gap-3">
               {TECH_STACK.map((group) => (
-                <div key={group.label} className="flex gap-4 items-baseline">
+                <div
+                  key={group.label}
+                  className="flex flex-col gap-0.5 sm:flex-row sm:gap-4 sm:items-baseline"
+                >
                   <span
-                    className="whitespace-nowrap text-xs min-w-[140px]"
-                    style={{ color: group.primary ? "#2563eb" : "#9ca3af" }}
+                    className={`whitespace-nowrap text-xs sm:min-w-[140px] ${
+                      group.primary ? "text-blue-600" : "text-gray-500"
+                    }`}
                   >
                     {group.label}
                   </span>
@@ -95,89 +118,73 @@ export default function AboutMe() {
         </div>
       </div>
 
-      {/* 키워드 + 점 고정 섹션 */}
-      <div
-        className="flex flex-col gap-3 pt-6 border-t border-gray-200 animate-fade-in-up"
-        style={{ animationDelay: "300ms" }}
-      >
-        <div className="flex items-center gap-3">
-          <span className="text-sm font-bold text-gray-400 uppercase tracking-wider min-w-[100px]">
-            Main Focus
-          </span>
-          <div className="flex flex-wrap gap-2">
-            <span className="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm font-medium">
-              React
-            </span>
-            <span className="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm font-medium">
-              TypeScript
-            </span>
-            <span className="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm font-medium">
-              Spring Boot
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <span className="text-sm font-bold text-gray-400 uppercase tracking-wider min-w-[100px]">
-            Experience
-          </span>
-          <div className="flex flex-wrap gap-2">
-            <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium">
-              Python
-            </span>
-            <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium">
-              C / C++
-            </span>
-            <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium">
-              Swift
-            </span>
-            <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium">
-              C#
-            </span>
-            <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium">
-              Arduino
-            </span>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <span className="text-sm font-bold text-gray-400 uppercase tracking-wider min-w-[100px]">
-            Strength
-          </span>
-          <div className="flex flex-wrap gap-2">
-            <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
-              Leadership
-            </span>
-            <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
-              Communication
-            </span>
-            <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
-              Teamwork
-            </span>
-            <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
-              Responsibility
-            </span>
-          </div>
-        </div>
-
-        {/* 페이지 네비게이션 dots — 키워드 섹션 맨 아래 */}
-        <button
-          onClick={() => setPage((p) => (p + 1) % PAGE_COUNT)}
-          aria-label={`다음 페이지 (${page + 1}/${PAGE_COUNT})`}
-          className="flex justify-center items-center gap-1 pt-5 cursor-pointer focus:outline-none self-center"
+      {/* 키워드 — 소개 탭에서만 표시 */}
+      {page === 0 && (
+        <div
+          className="flex flex-col gap-3 pt-6 border-t border-gray-200 animate-fade-in-up"
+          style={{ animationDelay: "300ms" }}
         >
-          {Array.from({ length: PAGE_COUNT }, (_, i) => (
-            <span
-              key={i}
-              className="w-2 h-2 rounded-full transition-all duration-300 block"
-              style={{
-                background: page === i ? "#2563eb" : "transparent",
-                border: page === i ? "none" : "2px solid #93c5fd",
-              }}
-            />
-          ))}
-        </button>
-      </div>
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+            <span className="text-sm font-bold text-gray-500 uppercase tracking-wider min-w-[100px]">
+              Main Focus
+            </span>
+            <div className="flex flex-wrap gap-2">
+              <span className="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm font-medium">
+                React
+              </span>
+              <span className="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm font-medium">
+                TypeScript
+              </span>
+              <span className="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm font-medium">
+                Spring Boot
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+            <span className="text-sm font-bold text-gray-500 uppercase tracking-wider min-w-[100px]">
+              Experience
+            </span>
+            <div className="flex flex-wrap gap-2">
+              <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium">
+                Python
+              </span>
+              <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium">
+                C / C++
+              </span>
+              <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium">
+                Swift
+              </span>
+              <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium">
+                C#
+              </span>
+              <span className="px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-sm font-medium">
+                Arduino
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+            <span className="text-sm font-bold text-gray-500 uppercase tracking-wider min-w-[100px]">
+              Strength
+            </span>
+            <div className="flex flex-wrap gap-2">
+              <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
+                Leadership
+              </span>
+              <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
+                Communication
+              </span>
+              <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
+                Teamwork
+              </span>
+              <span className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
+                Responsibility
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
