@@ -2,9 +2,12 @@ import { memo } from "react";
 import { FaChevronRight } from "react-icons/fa";
 import type { Project, ProjectStatus } from "../../../types/project.types";
 
-const STATUS_BADGE: Partial<Record<ProjectStatus, string>> = {
-  launching: "출시 임박",
-  upcoming: "출시 예정",
+// 점 깜빡임(pulse)은 출시가 임박했을 때만 사용
+const STATUS_BADGE: Partial<
+  Record<ProjectStatus, { label: string; pulse: boolean }>
+> = {
+  launching: { label: "출시 임박", pulse: true },
+  upcoming: { label: "출시 예정", pulse: false },
 };
 
 interface ProjectCardProps {
@@ -18,6 +21,8 @@ const ProjectCard = memo(function ProjectCard({
   onClick,
   animationDelay,
 }: ProjectCardProps) {
+  const badge = project.status ? STATUS_BADGE[project.status] : undefined;
+
   return (
     <div>
       <div
@@ -43,15 +48,17 @@ const ProjectCard = memo(function ProjectCard({
             )}
 
             {/* 출시 임박 / 출시 예정 뱃지만 표시 */}
-            {project.status && STATUS_BADGE[project.status] && (
+            {badge && (
               <span className="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-orange-600 border border-orange-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-                {STATUS_BADGE[project.status]}
+                <span
+                  className={`w-1.5 h-1.5 rounded-full bg-orange-500 ${badge.pulse ? "animate-pulse" : ""}`}
+                />
+                {badge.label}
               </span>
             )}
           </div>
 
-          <span className="text-sm text-gray-400 text-right shrink-0 mt-1">
+          <span className="text-sm text-gray-500 text-right shrink-0 mt-1">
             {project.period}
           </span>
         </div>

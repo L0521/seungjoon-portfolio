@@ -17,7 +17,7 @@ export default function Nav() {
           className={({ isActive }) =>
             isActive
               ? "pb-1 text-black border-b-4 border-black rounded-sm transition-colors"
-              : "pb-1 text-gray-300 hover:text-gray-500 transition-colors cursor-pointer"
+              : "pb-1 text-gray-500 hover:text-gray-800 transition-colors cursor-pointer"
           }
         >
           {label}
