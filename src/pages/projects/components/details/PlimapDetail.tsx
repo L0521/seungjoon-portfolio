@@ -20,6 +20,10 @@ import {
   SiTypescript,
   SiVite,
 } from "react-icons/si";
+import plimapLogo from "../../../../assets/Projects/Plimap/logo-white.svg";
+import onboarding1 from "../../../../assets/Projects/Plimap/onboarding-1.webp";
+import onboarding2 from "../../../../assets/Projects/Plimap/onboarding-2.webp";
+import onboarding3 from "../../../../assets/Projects/Plimap/onboarding-3.webp";
 
 // 앱 화면 이미지는 src/assets/Projects/Plimap/app-*.png 로 추가하면 자동으로 표시됩니다.
 const appScreens = Object.entries(
@@ -219,24 +223,21 @@ const flowSteps = [
 
 const screenPreviews = [
   {
-    src: "https://raw.githubusercontent.com/UMC10th-PLIMAP/plimap-web/4ca974b05a83d1a639fd6dfac8e79db62230a8e8/src/assets/images/onboarding/tutorial-1.webp",
+    src: onboarding1,
     title: "지도 기반 음악 탐색",
     description: "음악 핀과 클러스터를 한눈에 확인하는 메인 지도",
   },
   {
-    src: "https://raw.githubusercontent.com/UMC10th-PLIMAP/plimap-web/4ca974b05a83d1a639fd6dfac8e79db62230a8e8/src/assets/images/onboarding/tutorial-2.webp",
+    src: onboarding2,
     title: "핀 선택과 장소 정보",
     description: "카메라 포커스 이후 바텀시트로 이어지는 탐색 흐름",
   },
   {
-    src: "https://raw.githubusercontent.com/UMC10th-PLIMAP/plimap-web/4ca974b05a83d1a639fd6dfac8e79db62230a8e8/src/assets/images/onboarding/tutorial-3.webp",
+    src: onboarding3,
     title: "음악 핀 등록",
     description: "장소와 음악, 구간, 감정 태그를 조합하는 등록 화면",
   },
 ];
-
-const plimapLogo =
-  "https://raw.githubusercontent.com/UMC10th-PLIMAP/plimap-web/4ca974b05a83d1a639fd6dfac8e79db62230a8e8/src/assets/logo/plimap-logo.svg";
 
 export default function PlimapDetail() {
   return (
@@ -311,11 +312,15 @@ export default function PlimapDetail() {
                 key={title}
                 className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
               >
-                <div className="flex h-80 items-start justify-center overflow-hidden bg-[#08090b] px-3 pt-5 sm:h-96 md:h-80 lg:h-96">
+                {/* 한 줄 배치(모바일)는 높이를 고정하고, 3열 배치(md 이상)는 이미지 비율대로
+                    높이를 잡아 박스 아래에 빈 영역이 남지 않게 한다 */}
+                <div className="flex h-80 items-start justify-center overflow-hidden bg-[#08090b] px-3 pt-5 sm:h-96 md:h-auto">
                   <img
                     src={src}
                     alt={`PLIMAP ${title} 화면`}
-                    className="h-full w-full object-contain object-top"
+                    width={1206}
+                    height={1641}
+                    className="h-full w-full object-contain object-top md:h-auto"
                     loading="lazy"
                     decoding="async"
                   />
