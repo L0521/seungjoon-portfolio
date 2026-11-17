@@ -18,7 +18,7 @@ export default function Projects() {
           <FaLayerGroup className="text-xl text-blue-500" />
           <h3 className="font-bold text-3xl tracking-tight">Projects</h3>
         </div>
-        <p className="text-gray-500 text-sm md:text-base leading-relaxed">
+        <p className="text-gray-500 text-sm md:text-base leading-relaxed break-keep">
           아이디어 및 배포, 고민의 흔적이 담긴 작업물입니다.
         </p>
       </div>

@@ -20,7 +20,7 @@ export default function Activities() {
           <FaUsers className="text-2xl text-green-500" />
           <h3 className="font-bold text-3xl tracking-tight">Activities</h3>
         </div>
-        <p className="text-gray-500 text-sm md:text-base leading-relaxed">
+        <p className="text-gray-500 text-sm md:text-base leading-relaxed break-keep">
           다양한 조직과 커뮤니티에서 소통하며 성장한 기록들입니다.
         </p>
       </div>
