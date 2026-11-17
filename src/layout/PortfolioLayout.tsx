@@ -13,27 +13,28 @@ export default function PortfolioLayout() {
   }, [pathname]);
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-[#f3f4f6] px-4 py-8 md:p-0 md:h-screen md:overflow-hidden">
+    <div className="flex justify-center items-center min-h-screen bg-[#f3f4f6] px-4 py-8 md:py-0 md:h-screen md:overflow-hidden">
       <div className="flex flex-col-reverse md:flex-row w-full max-w-6xl md:h-[85vh] bg-white md:rounded-3xl md:shadow-2xl md:overflow-hidden border border-gray-100">
-        {/* --- 왼쪽 영역 사이드바 --- */}
-        <div className="w-full md:w-[340px] shrink-0 flex flex-col p-6 md:p-10 bg-gray-50 h-auto md:h-full hidden md:flex border-r border-gray-100 justify-between">
-          <div>
-            <div className="relative w-full aspect-[3/4] bg-gray-300 rounded-2xl overflow-hidden shadow-sm border border-gray-200 mb-6 md:mb-8 select-none animate-fade-in">
-              <img
-                src={profileImg}
-                alt="Profile"
-                className="w-full h-full object-cover"
-                fetchPriority="high"
-                decoding="sync"
-              />
-              <div className="absolute inset-0 bg-black/25 pointer-events-none" aria-hidden="true" />
-            </div>
-            <div className="hidden md:flex flex-col py-2">
-              <Nav />
-            </div>
+        {/* --- 왼쪽 영역 사이드바 ---
+            창 높이가 낮으면 사진이 먼저 줄어들어 메뉴와 연락처가 잘리지 않는다.
+            그래도 모자랄 만큼 낮은 창에서는 사이드바 안에서 스크롤된다. */}
+        <div className="w-full md:w-[340px] shrink-0 flex flex-col p-6 md:p-10 bg-gray-50 h-auto md:h-full hidden md:flex md:overflow-y-auto border-r border-gray-100">
+          <div className="relative w-full aspect-[3/4] min-h-40 shrink bg-gray-300 rounded-2xl overflow-hidden shadow-sm border border-gray-200 mb-6 md:mb-8 select-none animate-fade-in">
+            <img
+              src={profileImg}
+              alt="Profile"
+              className="w-full h-full object-cover"
+              fetchPriority="high"
+              decoding="sync"
+            />
+            <div className="absolute inset-0 bg-black/25 pointer-events-none" aria-hidden="true" />
+          </div>
+          <div className="hidden md:flex shrink-0 flex-col pt-2 pb-6">
+            <Nav />
           </div>
 
-          <div className="mt-8 sm:mt-0 pt-6 border-t border-gray-200 border-dashed">
+          {/* mt-auto: 남는 높이는 메뉴와 연락처 사이로 보낸다 */}
+          <div className="mt-auto shrink-0 pt-6 border-t border-gray-200 border-dashed">
             <h3 className="text-[10px] md:text-xs font-bold text-gray-400 uppercase tracking-widest text-center select-none">
               Contact
             </h3>
