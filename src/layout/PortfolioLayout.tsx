@@ -8,8 +8,11 @@ export default function PortfolioLayout() {
   const { pathname } = useLocation();
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // 페이지가 바뀌면 맨 위에서 시작한다.
+  // 데스크톱은 본문 영역이, 모바일은 창 전체가 스크롤되므로 둘 다 초기화한다.
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
 
   return (
