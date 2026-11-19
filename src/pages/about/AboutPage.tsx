@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CAREERS, TECH_STACK } from "../../data/about.data";
 import { getTechColor } from "../../data/techColors";
 
@@ -142,11 +142,66 @@ function StackPanel() {
 
 const PANELS = [IntroPanel, CareerPanel, StackPanel];
 
+const MOBILE_QUERY = "(max-width: 767px)";
+
 export default function AboutMe() {
   const [page, setPage] = useState(0);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
+  // 탭을 눌러 이동하는 중에는 지나가는 패널로 탭이 깜빡이지 않게 목표 패널을 기억한다
+  const targetRef = useRef<number | null>(null);
+
+  // 스와이프(가로 스크롤) 위치 → 가장 가까운 패널을 활성 탭으로
+  const handleScroll = () => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    const left = scroller.scrollLeft;
+    let nearest = 0;
+    panelRefs.current.forEach((panel, i) => {
+      const best = panelRefs.current[nearest];
+      if (panel && best && Math.abs(panel.offsetLeft - left) < Math.abs(best.offsetLeft - left)) {
+        nearest = i;
+      }
+    });
+    if (targetRef.current !== null) {
+      if (nearest !== targetRef.current) return;
+      targetRef.current = null;
+    }
+    setPage(nearest);
+  };
+
+  // 탭 클릭 → 해당 패널로 밀어서 이동
+  const goTo = (i: number) => {
+    const scroller = scrollerRef.current;
+    const panel = panelRefs.current[i];
+    if (!scroller || !panel) return;
+    targetRef.current = i;
+    setPage(i);
+    scroller.scrollTo({ left: panel.offsetLeft, behavior: "smooth" });
+  };
+
+  // 모바일에서는 보이는 패널 높이에 맞춰 영역 높이를 바꿔, 짧은 탭 아래에 빈 공간이 남지 않게 한다.
+  // md 이상에서는 가장 긴 패널 높이를 유지해 탭을 바꿔도 탭 줄 위치가 움직이지 않는다.
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    const panel = panelRefs.current[page];
+    if (!scroller || !panel) return;
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const sync = () => {
+      scroller.style.height = mq.matches ? `${panel.offsetHeight}px` : "";
+    };
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(panel);
+    mq.addEventListener("change", sync);
+    return () => {
+      ro.disconnect();
+      mq.removeEventListener("change", sync);
+    };
+  }, [page]);
 
   return (
-    <div className="flex flex-col md:px-12 pb-12 pt-6 md:pt-12 gap-8 break-keep select-none">
+    <div className="animate-fade-in-up flex flex-col md:px-12 pb-12 pt-6 md:pt-12 gap-8 break-keep select-none">
       {/* 탭 — 소개 / 경력 / 스택 */}
       <div
         role="tablist"
@@ -159,7 +214,7 @@ export default function AboutMe() {
             type="button"
             role="tab"
             aria-selected={page === i}
-            onClick={() => setPage(i)}
+            onClick={() => goTo(i)}
             className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 ${
               page === i
                 ? "bg-white text-gray-900 shadow-sm"
@@ -171,27 +226,26 @@ export default function AboutMe() {
         ))}
       </div>
 
-      {/* 패널 — md 이상에서는 세 패널을 같은 칸에 겹쳐 가장 긴 패널 높이를 유지한다.
-          탭을 바꿔도 전체 높이가 같아서 세로 가운데 정렬된 탭 위치가 움직이지 않는다.
-          모바일에서는 보이는 패널만 렌더 높이를 차지한다. */}
-      <div className="grid">
-        {PANELS.map((Panel, i) => {
-          const active = page === i;
-          return (
-            <div
-              // 활성화될 때마다 다시 마운트해 진입 애니메이션을 재생
-              key={`${i}-${active}`}
-              role="tabpanel"
-              aria-label={TABS[i]}
-              aria-hidden={!active}
-              className={`col-start-1 row-start-1 ${
-                active ? "animate-fade-in-up" : "hidden md:block md:invisible"
-              }`}
-            >
-              <Panel />
-            </div>
-          );
-        })}
+      {/* 패널 — 가로로 나란히 두고 좌우로 밀어 넘긴다(스크롤 스냅). 스크롤바는 숨긴다. */}
+      <div
+        ref={scrollerRef}
+        onScroll={handleScroll}
+        className="flex items-start gap-8 overflow-x-auto overflow-y-hidden snap-x snap-mandatory overscroll-x-contain transition-[height] duration-300 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {PANELS.map((Panel, i) => (
+          <div
+            key={i}
+            ref={(el) => {
+              panelRefs.current[i] = el;
+            }}
+            role="tabpanel"
+            aria-label={TABS[i]}
+            aria-hidden={page !== i}
+            className="w-full shrink-0 snap-start snap-always"
+          >
+            <Panel />
+          </div>
+        ))}
       </div>
     </div>
   );
