@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CAREERS, TECH_STACK } from "../../data/about.data";
 import { getTechColor } from "../../data/techColors";
+import { getTechIcon } from "../../data/techIcons";
 
 const TABS = ["Intro", "Career", "Stack"];
 // 탭 한 칸의 폭(px). 버튼의 w-[76px]과 같은 값이어야 한다
@@ -127,14 +128,18 @@ function StackPanel() {
             {group.label}
           </span>
           <div className="flex flex-wrap gap-2">
-            {group.items.map((item) => (
-              <span
-                key={item}
-                className={`px-3 py-1 rounded-full text-sm font-medium ${getTechColor(item)}`}
-              >
-                {item}
-              </span>
-            ))}
+            {group.items.map((item) => {
+              const Icon = getTechIcon(item);
+              return (
+                <span
+                  key={item}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium ${getTechColor(item)}`}
+                >
+                  {Icon && <Icon aria-hidden="true" className="shrink-0 text-[15px]" />}
+                  {item}
+                </span>
+              );
+            })}
           </div>
         </div>
       ))}
@@ -241,6 +246,30 @@ export default function AboutMe() {
     goTo(next);
     tablistRef.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[next]?.focus();
   };
+
+  // 화면 폭이 바뀌면(폰 회전, 창 크기 조절) 패널 폭도 바뀌어 위치가 어긋나므로 보고 있던 패널에 다시 맞춘다
+  // (posRef는 알약 위치라 항상 보고 있던/가려던 패널 번호를 담고 있다)
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    let lastWidth = scroller.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (scroller.clientWidth === lastWidth) return;
+      lastWidth = scroller.clientWidth;
+      const index = Math.round(posRef.current);
+      const panel = panelRefs.current[index];
+      const thumb = thumbRef.current;
+      if (!panel) return;
+      targetRef.current = null;
+      scroller.scrollTo({ left: panel.offsetLeft, behavior: "instant" });
+      if (thumb) {
+        thumb.style.transition = "none";
+        thumb.style.transform = `translateX(${index * SEG}px)`;
+      }
+    });
+    ro.observe(scroller);
+    return () => ro.disconnect();
+  }, []);
 
   // 탭 바가 화면 위(top-3)에 붙으면 그림자를 켜서 떠 있는 내비게이션처럼 보이게 한다
   useEffect(() => {
