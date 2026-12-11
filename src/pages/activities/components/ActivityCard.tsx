@@ -1,10 +1,11 @@
 import { memo } from "react";
+import { Link } from "react-router-dom";
 import { FaChevronRight } from "react-icons/fa";
 import type { Activity, AccentColor } from "../../../types/activity.types";
 
 interface ActivityCardProps {
   activity: Activity;
-  onClick: () => void;
+  listEntryKey: string;
   animationDelay: string;
 }
 
@@ -31,7 +32,7 @@ const accentMap: Record<
 
 const ActivityCard = memo(function ActivityCard({
   activity,
-  onClick,
+  listEntryKey,
   animationDelay,
 }: ActivityCardProps) {
   const accent = accentMap[activity.accentColor];
@@ -39,10 +40,11 @@ const ActivityCard = memo(function ActivityCard({
 
   return (
     <div>
-      <div
-        onClick={onClick}
+      <Link
+        to={`/activities/${activity.id}`}
+        state={{ listEntryKey }}
         style={{ animationDelay }}
-        className={`relative animate-fade-in-up flex flex-col gap-4 p-6 border rounded-2xl border-gray-200 shadow-sm hover:shadow-md ${accent.border} transition-all bg-white cursor-pointer group`}
+        className={`relative animate-fade-in-up flex flex-col gap-4 p-6 border rounded-2xl border-gray-200 shadow-sm hover:shadow-md ${accent.border} transition-all bg-white cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500`}
       >
         <div className="flex items-start gap-3">
           <div className="w-8 h-8 flex items-center justify-center shrink-0">
@@ -81,7 +83,7 @@ const ActivityCard = memo(function ActivityCard({
             <FaChevronRight />
           </div>
         </div>
-      </div>
+      </Link>
     </div>
   );
 });

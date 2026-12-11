@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { FaUsers } from "react-icons/fa";
 import { ACTIVITIES } from "../../data/activities.data";
 import { AWARDS } from "../../data/about.data";
@@ -6,7 +6,7 @@ import ActivityCard from "./components/ActivityCard";
 import AwardCard from "./components/AwardCard";
 
 export default function Activities() {
-  const navigate = useNavigate();
+  const { key: listEntryKey } = useLocation();
 
   const sorted = [...ACTIVITIES].sort((a, b) =>
     b.sortDate.localeCompare(a.sortDate)
@@ -37,7 +37,7 @@ export default function Activities() {
         <ul className="divide-y divide-gray-200 overflow-hidden rounded-2xl border-2 border-gray-200 bg-white">
           {AWARDS.map((award) => (
             <li key={award.id}>
-              <AwardCard award={award} />
+              <AwardCard award={award} listEntryKey={listEntryKey} />
             </li>
           ))}
         </ul>
@@ -51,7 +51,7 @@ export default function Activities() {
           >
             <ActivityCard
               activity={activity}
-              onClick={() => navigate(`/activities/${activity.id}`)}
+              listEntryKey={listEntryKey}
               animationDelay={`${(index + 1) * 100}ms`}
             />
           </div>

@@ -1,10 +1,10 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { FaLayerGroup } from "react-icons/fa";
 import { PROJECTS } from "../../data/projects.data";
 import ProjectCard from "./components/ProjectCard";
 
 export default function Projects() {
-  const navigate = useNavigate();
+  const { key: listEntryKey } = useLocation();
 
   const sorted = [...PROJECTS].sort((a, b) =>
     b.sortDate.localeCompare(a.sortDate)
@@ -30,7 +30,7 @@ export default function Projects() {
           >
             <ProjectCard
               project={project}
-              onClick={() => navigate(`/projects/${project.id}`)}
+              listEntryKey={listEntryKey}
               animationDelay={`${(index + 1) * 100}ms`}
             />
           </div>

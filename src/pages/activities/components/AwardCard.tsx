@@ -3,10 +3,17 @@ import { Link } from "react-router-dom";
 import type { Award } from "../../../types/about.types";
 import AwardBadge from "./AwardBadge";
 
-export default function AwardCard({ award }: { award: Award }) {
+export default function AwardCard({
+  award,
+  listEntryKey,
+}: {
+  award: Award;
+  listEntryKey?: string;
+}) {
   return (
     <Link
       to={`/activities/${award.id}`}
+      state={{ listEntryKey }}
       className="group flex items-center gap-3 px-4 py-4 transition-colors hover:bg-blue-50/50 focus-visible:bg-blue-50/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 sm:gap-4 sm:px-6"
     >
       <div className="@container min-w-0 flex-1">

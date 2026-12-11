@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { Link } from "react-router-dom";
 import { FaChevronRight } from "react-icons/fa";
 import TechChip from "../../../components/TechChip";
 import type { Project, ProjectStatus } from "../../../types/project.types";
@@ -13,23 +14,24 @@ const STATUS_BADGE: Partial<
 
 interface ProjectCardProps {
   project: Project;
-  onClick: () => void;
+  listEntryKey: string;
   animationDelay: string;
 }
 
 const ProjectCard = memo(function ProjectCard({
   project,
-  onClick,
+  listEntryKey,
   animationDelay,
 }: ProjectCardProps) {
   const badge = project.status ? STATUS_BADGE[project.status] : undefined;
 
   return (
     <div>
-      <div
-        onClick={onClick}
+      <Link
+        to={`/projects/${project.id}`}
+        state={{ listEntryKey }}
         style={{ animationDelay }}
-        className="relative animate-fade-in-up flex flex-col gap-4 p-6 border rounded-2xl border-gray-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all bg-white cursor-pointer group"
+        className="relative animate-fade-in-up flex flex-col gap-4 p-6 border rounded-2xl border-gray-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all bg-white cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
       >
         {/* 상단: 로고 또는 제목 + period */}
         <div className="flex justify-between items-start gap-2">
@@ -81,7 +83,7 @@ const ProjectCard = memo(function ProjectCard({
             className="mb-1.5 shrink-0 text-gray-400 transition-colors group-hover:text-blue-500"
           />
         </div>
-      </div>
+      </Link>
     </div>
   );
 });

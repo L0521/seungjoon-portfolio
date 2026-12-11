@@ -1,19 +1,61 @@
-import { Outlet, useLocation } from "react-router-dom";
-import { Suspense, useEffect, useRef } from "react";
+import {
+  matchPath,
+  Outlet,
+  useLocation,
+  useNavigationType,
+} from "react-router-dom";
+import { Suspense, useLayoutEffect, useRef } from "react";
 import Nav from "./Nav";
 import Contact from "./Contact";
 import profileImg from "../assets/profile.jpeg";
 
 export default function PortfolioLayout() {
-  const { pathname } = useLocation();
+  const { pathname, key, state } = useLocation();
+  const navigationType = useNavigationType();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const historyPositions = useRef(new Map<string, number>());
 
-  // 페이지가 바뀌면 맨 위에서 시작한다.
-  // 데스크톱은 본문 영역이, 모바일은 창 전체가 스크롤되므로 둘 다 초기화한다.
-  useEffect(() => {
-    scrollRef.current?.scrollTo({ top: 0, behavior: "instant" });
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname]);
+  const listPath =
+    matchPath("/projects", pathname)?.pattern.path ??
+    matchPath("/activities", pathname)?.pattern.path;
+  const listEntryKey = listPath ? key : undefined;
+  const returnEntryKey = typeof state?.listEntryKey === "string" ? state.listEntryKey : undefined;
+  const restoreEntryKey = listPath
+    ? navigationType === "POP" ? key : returnEntryKey
+    : undefined;
+
+  useLayoutEffect(() => {
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => {
+      window.history.scrollRestoration = previous;
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const container = scrollRef.current;
+    if (!container) return;
+
+    const top = restoreEntryKey ? historyPositions.current.get(restoreEntryKey) ?? 0 : 0;
+
+    // 데스크톱은 본문, 모바일은 창 전체가 스크롤된다.
+    container.scrollTo({ top, behavior: "instant" });
+    window.scrollTo({ top, behavior: "instant" });
+
+    if (!listEntryKey) return;
+
+    const rememberPosition = () => {
+      const position = container.scrollTop || window.scrollY;
+      historyPositions.current.set(listEntryKey, position);
+    };
+    rememberPosition();
+    container.addEventListener("scroll", rememberPosition, { passive: true });
+    window.addEventListener("scroll", rememberPosition, { passive: true });
+    return () => {
+      container.removeEventListener("scroll", rememberPosition);
+      window.removeEventListener("scroll", rememberPosition);
+    };
+  }, [pathname, listEntryKey, restoreEntryKey]);
 
   return (
     // 모바일은 흰 본문이 화면 끝까지 차고, md 이상에서만 회색 배경 위에 카드로 띄운다

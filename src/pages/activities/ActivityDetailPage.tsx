@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { useHeaderVisible } from "../../hooks/useHeaderVisible";
 import { getActivityById } from "../../data/activities.data";
@@ -8,6 +8,7 @@ import AwardDetail from "./components/details/AwardDetail";
 export default function ActivityDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { state } = useLocation();
   const { visible: isHeaderVisible, isTop, isReady } = useHeaderVisible(id);
   const activity = getActivityById(id);
   const award = AWARDS.find((item) => item.id === id);
@@ -27,7 +28,9 @@ export default function ActivityDetail() {
         }`}
       >
         <button
-          onClick={() => navigate("/activities")}
+          onClick={() =>
+            navigate("/activities", { state: { listEntryKey: state?.listEntryKey } })
+          }
           className="group flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-gray-900 transition-all bg-white border border-gray-200 hover:border-gray-400 rounded-full px-4 py-2 shadow-sm cursor-pointer whitespace-nowrap"
         >
           <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" />
