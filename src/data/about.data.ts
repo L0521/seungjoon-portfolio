@@ -36,11 +36,6 @@ export const CAREERS: Career[] = [
     active: false,
   },
   {
-    title: "직무 역량 강화 스터디",
-    period: "2023.05 — 현재",
-    active: true,
-  },
-  {
     title: "수학과 1학년 과대표",
     period: "2023.03 — 2023.12",
     active: false,
@@ -70,6 +65,7 @@ export const TECH_STACK: TechStackGroup[] = [
     ],
   },
   { label: "Backend (Sub)", items: ["Java", "Spring Boot"] },
+  { label: "Database", items: ["SQL", "MySQL"] },
   {
     label: "Mobile (Sub)",
     items: [

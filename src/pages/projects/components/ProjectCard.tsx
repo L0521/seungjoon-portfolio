@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { FaChevronRight } from "react-icons/fa";
+import TechChip from "../../../components/TechChip";
 import type { Project, ProjectStatus } from "../../../types/project.types";
-import { getTechColor } from "../../../data/techColors";
 
 // 점 깜빡임(pulse)은 출시가 임박했을 때만 사용
 const STATUS_BADGE: Partial<
@@ -70,20 +70,16 @@ const ProjectCard = memo(function ProjectCard({
         </p>
 
         {/* 기술 스택 + 화살표 */}
-        <div className="flex justify-between items-end">
-          <div className="flex flex-wrap gap-2 mt-2">
+        <div className="mt-2 flex items-end justify-between gap-3">
+          <div className="flex min-w-0 flex-1 flex-wrap gap-2">
             {project.techStack.map((tech) => (
-              <span
-                key={tech}
-                className={`px-3 py-1 rounded-full text-sm font-medium ${getTechColor(tech)}`}
-              >
-                {tech}
-              </span>
+              <TechChip key={tech} name={tech} />
             ))}
           </div>
-          <div className="absolute bottom-6 right-6 text-gray-300 group-hover:text-blue-500 transition-colors">
-            <FaChevronRight />
-          </div>
+          <FaChevronRight
+            aria-hidden="true"
+            className="mb-1.5 shrink-0 text-gray-400 transition-colors group-hover:text-blue-500"
+          />
         </div>
       </div>
     </div>

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import TechChip from "../../components/TechChip";
 import { CAREERS, TECH_STACK } from "../../data/about.data";
-import { getTechColor } from "../../data/techColors";
-import { getTechIcon } from "../../data/techIcons";
 
 const TABS = ["Intro", "Career", "Stack"];
 // 탭 한 칸의 폭(px). 버튼의 w-[76px]과 같은 값이어야 한다
@@ -73,7 +72,7 @@ function IntroPanel() {
               {items.map((item) => (
                 <span
                   key={item}
-                  className={`px-3 py-1 rounded-full text-sm font-medium ${chipClass ?? getTechColor(item)}`}
+                  className={`px-3 py-1 rounded-full text-sm font-medium ${chipClass ?? "bg-gray-100 text-gray-700"}`}
                 >
                   {item}
                 </span>
@@ -89,33 +88,44 @@ function IntroPanel() {
 // 경력 — 세로 타임라인. 진행 중인 항목은 파란 점과 날짜로 표시
 function CareerPanel() {
   return (
-    <ol className="relative ml-1.5 border-l border-gray-200">
-      {CAREERS.map((item) => (
-        <li key={item.title} className="relative pb-4 pl-6 last:pb-0">
-          <span
-            className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ${
-              item.active ? "bg-blue-500" : "bg-gray-300"
-            }`}
-          />
-          <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+    <div className="flex flex-col gap-6">
+      <section aria-labelledby="about-certifications" className="border-b border-gray-200 pb-5">
+        <h2 id="about-certifications" className="text-sm font-bold text-gray-600">
+          자격증
+        </h2>
+        <p className="mt-2 font-semibold text-gray-900">SQL 개발자 (SQLD)</p>
+        <p className="mt-0.5 text-sm text-gray-600">
+          한국데이터산업진흥원 · <time dateTime="2026-12-04">2026.12.04</time> 취득
+        </p>
+      </section>
+
+      <ol className="relative ml-1.5 border-l border-gray-200">
+        {CAREERS.map((item) => (
+          <li key={item.title} className="relative pb-4 pl-6 last:pb-0">
             <span
-              className={`whitespace-nowrap text-xs sm:min-w-[130px] ${
-                item.active ? "font-medium text-blue-600" : "text-gray-500"
+              className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ${
+                item.active ? "bg-blue-500" : "bg-gray-300"
               }`}
-            >
-              {item.period}
-            </span>
-            <span className="text-sm font-medium leading-snug text-gray-800">
-              {item.title}
-            </span>
-          </div>
-        </li>
-      ))}
-    </ol>
+            />
+            <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-4">
+              <span
+                className={`whitespace-nowrap text-xs sm:min-w-[130px] ${
+                  item.active ? "font-medium text-blue-600" : "text-gray-500"
+                }`}
+              >
+                {item.period}
+              </span>
+              <span className="text-sm font-medium leading-snug text-gray-800">
+                {item.title}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
-// 스택 — 소개 탭의 키워드와 같은 칩 형태. 색은 기술별로 techColors에서 가져온다
 function StackPanel() {
   return (
     <div className="flex flex-col gap-3">
@@ -128,18 +138,9 @@ function StackPanel() {
             {group.label}
           </span>
           <div className="flex flex-wrap gap-2">
-            {group.items.map((item) => {
-              const Icon = getTechIcon(item);
-              return (
-                <span
-                  key={item}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-medium ${getTechColor(item)}`}
-                >
-                  {Icon && <Icon aria-hidden="true" className="shrink-0 text-[15px]" />}
-                  {item}
-                </span>
-              );
-            })}
+            {group.items.map((item) => (
+              <TechChip key={item} name={item} />
+            ))}
           </div>
         </div>
       ))}
