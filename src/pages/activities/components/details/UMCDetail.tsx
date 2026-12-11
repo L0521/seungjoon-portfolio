@@ -1,4 +1,6 @@
 import { FaCheckCircle, FaChalkboardTeacher } from "react-icons/fa";
+import completionPdf from "../../../../assets/Activities/UMC/umc9-completion.pdf";
+import ActivityDocuments from "../ActivityDocuments";
 
 export default function UMCDetail() {
   return (
@@ -212,6 +214,10 @@ export default function UMCDetail() {
             </div>
           </div>
         </div>
+
+        <ActivityDocuments
+          documents={[{ href: completionPdf, label: "UMC 9기 수료증" }]}
+        />
       </div>
     </div>
   );

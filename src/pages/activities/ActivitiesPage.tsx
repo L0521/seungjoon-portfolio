@@ -4,7 +4,6 @@ import { ACTIVITIES } from "../../data/activities.data";
 import { AWARDS } from "../../data/about.data";
 import ActivityCard from "./components/ActivityCard";
 import AwardCard from "./components/AwardCard";
-import ContinuousCard from "./components/ContinuousCard";
 
 export default function Activities() {
   const navigate = useNavigate();
@@ -57,9 +56,6 @@ export default function Activities() {
             />
           </div>
         ))}
-        <div className="transform transition duration-300 hover:-translate-y-1">
-          <ContinuousCard />
-        </div>
       </div>
     </div>
   );

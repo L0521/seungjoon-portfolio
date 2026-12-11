@@ -1,10 +1,9 @@
-import { FaArrowRight, FaCheckCircle, FaUsersCog } from "react-icons/fa";
+import { FaArrowDown, FaArrowRight, FaCheckCircle } from "react-icons/fa";
 import logoBefore from "../../../../assets/Activities/UMC11/logo-before.png";
 import logoAfter from "../../../../assets/Activities/UMC11/logo-after.png";
 import recruit1 from "../../../../assets/Activities/UMC11/recruit-1.jpg";
 import recruit2 from "../../../../assets/Activities/UMC11/recruit-2.jpg";
 import recruit3 from "../../../../assets/Activities/UMC11/recruit-3.jpg";
-import otReview from "../../../../assets/Activities/UMC11/ot-review.jpg";
 import session1 from "../../../../assets/Activities/UMC11/session2-1.jpg";
 import session2 from "../../../../assets/Activities/UMC11/session2-2.jpg";
 import session3 from "../../../../assets/Activities/UMC11/session2-3.jpg";
@@ -13,8 +12,16 @@ import session4 from "../../../../assets/Activities/UMC11/session2-4.jpg";
 const summary = [
   ["운영진", "6명"],
   ["교내 세션", "3회"],
-  ["연합 지부", "4개 대학 · 약 100명"],
-  ["공동 해커톤", "5개 대학 · 2027.01"],
+  ["수달지부 참가자", "약 100명"],
+  ["수달지부 프로젝트팀", "13개 팀"],
+];
+
+const sections = [
+  ["operations", "캠퍼스 운영"],
+  ["pm-days", "PM 데이"],
+  ["sessions", "교내 세션"],
+  ["recruiting", "리크루팅"],
+  ["timeline", "활동 일정"],
 ];
 
 const timeline = [
@@ -29,23 +36,43 @@ const timeline = [
     title: "교내 OT",
     description:
       "11기 활동 일정과 파트별 활동 방식을 소개하고 신규 부원과 처음 만났습니다.",
+    onboarding: true,
   },
   {
     date: "09.14",
     title: "1차 세션 · Git 협업",
-    description: "Git과 GitHub 기본 사용법을 실습했습니다.",
+    description:
+      "Git과 GitHub 기본 사용법을 실습할 수 있도록 구성했습니다. 진행은 다른 운영진이 맡았습니다.",
+    sessionRole: "직접 기획",
+    onboarding: true,
   },
   {
     date: "09.28",
     title: "2차 세션 · 다직군 협업",
     description:
-      "직접 진행했습니다. 기획·디자인·개발이 한 흐름으로 협업하는 방법을 다뤘습니다.",
-    mine: true,
+      "기획·디자인·개발의 협업을 주제로 세션과 실습을 설계하고, 3개 팀의 실습과 결과 공유를 직접 이끌었습니다.",
+    sessionRole: "직접 기획·진행",
+    onboarding: true,
+  },
+  {
+    date: "10.31",
+    title: "세미 PM 데이 기획·진행",
+    description:
+      "PM과 디자이너가 본 매칭 전에 서로의 기획을 공유할 수 있도록 수요조사와 로테이션 피드백을 준비하고 행사를 진행했습니다.",
   },
   {
     date: "11.02",
     title: "3차 세션 · AI로 MVP 구체화",
-    description: "AI를 활용해 MVP를 구체화하는 방법을 다뤘습니다.",
+    description:
+      "AI로 MVP를 구체화하는 방법을 주제로 세션을 구성했습니다. 진행은 다른 운영진이 맡았습니다.",
+    sessionRole: "직접 기획",
+    onboarding: true,
+  },
+  {
+    date: "11.28",
+    title: "본 PM 데이 기획·진행",
+    description:
+      "한성대 회장에게 장소 협조를 직접 요청해 대관을 조율하고, 한성대학교에서 약 100명이 참석한 본행사를 진행했습니다.",
   },
   {
     date: "2027.01",
@@ -56,11 +83,21 @@ const timeline = [
   },
 ];
 
+const onboardingEvents = timeline.filter(({ onboarding }) => onboarding);
+
 const operations = [
-  "운영진 6명과 행사기획·회계·챌린저 관리로 역할 분담",
-  "동아리 등록, 행사허가원, 활동보고서 등 학교 행정 담당",
-  "중앙 공지는 Discord를 기준으로 두고, 교내 구성원에게는 카카오톡으로도 함께 전달",
-  "전원이 모이기 어려운 안건은 초안을 공유해 비동기로 의견을 받고, 필요한 안건만 전체회의에서 결정",
+  [
+    "운영진 업무 조율",
+    "6명 운영진의 역할을 행사 기획, 회계, 챌린저 관리로 나누고 업무를 조율했습니다.",
+  ],
+  [
+    "학교 행정",
+    "동아리 등록, 행사허가원, 활동보고서 등 학교 행정을 담당했습니다.",
+  ],
+  [
+    "공지와 의사결정",
+    "중앙 공지는 Discord를 기준으로 두고 교내 구성원에게는 카카오톡으로도 전달했습니다. 함께 모이기 어려울 때는 안건 초안을 공유해 운영진 의견을 모으고, 함께 논의가 필요한 안건은 전체회의에서 다뤘습니다.",
+  ],
 ];
 
 const recruitImages = [
@@ -70,9 +107,15 @@ const recruitImages = [
 ];
 
 const agreements = [
-  ["문제와 목적", "기능을 늘리기 전에 누구의 어떤 문제를 해결하려는지 먼저 확인"],
+  [
+    "문제와 목적",
+    "기능을 늘리기 전에 누구의 어떤 문제를 해결하려는지 먼저 확인",
+  ],
   ["역할과 책임", "각 파트가 무엇을 결정하고 언제 서로 확인해야 하는지 정리"],
-  ["기록과 연결", "Notion·Figma·GitHub를 연결해 결정과 변경이 팀 안에 남는 흐름"],
+  [
+    "기록과 연결",
+    "Notion·Figma·GitHub를 연결해 결정과 변경이 팀 안에 남는 흐름",
+  ],
 ];
 
 const miniProjectSteps = [
@@ -86,25 +129,61 @@ const sessionImages = [
   [session1, "2차 세션 현장"],
   [session2, "좋은 협업을 위해 맞춘 세 가지"],
   [session3, "팀별 미니 프로젝트"],
-  [session4, "팀 발표"],
+  [session4, "팀별 결과 공유"],
 ];
 
-const external = [
-  "4개 대학 연합 지부 참가자 약 100명, 13개 팀 편성을 위한 학교별 인원 조율",
-  "5개 대학(동국대·동덕여대·숭실대·단국대·한국외대) 공동 주관 해커톤(2027.01) 기획 중",
+const pmDayPlanning = [
+  {
+    title: "세미 PM 데이",
+    date: "10.31 · 중앙대학교 서울캠퍼스",
+    items: [
+      {
+        role: "피드백 방식 설계",
+        detail: "PM과 디자이너가 피칭 후 소그룹에서 20분씩 세 차례 의견을 나누도록 진행 방식을 짜고, 라운드마다 다양한 참가자가 만나도록 조를 편성했습니다.",
+      },
+      {
+        role: "참여 수요 파악",
+        detail: "본 매칭 전에 PM과 디자이너가 서로의 기획과 협업 방식을 알아볼 수 있도록 참여 수요조사와 행사 안내문을 작성했습니다.",
+      },
+    ],
+  },
+  {
+    title: "본 PM 데이",
+    date: "11.28 · 한성대학교",
+    items: [
+      {
+        role: "발표 순서와 활동 조 편성",
+        detail: "지부 전체 참가 신청을 안내하고, PM 발표를 3부로 나눠 순서를 정했습니다. 오전 아이디어 구체화 활동의 조 편성도 맡았습니다.",
+      },
+      {
+        role: "발표 자료와 질의응답 준비",
+        detail: "발표 자료와 서비스 한 줄 소개를 미리 제출받아 공유하는 절차를 정하고, 세부 일정과 Slido 질의응답 방식을 참가자에게 안내했습니다.",
+      },
+      {
+        role: "행사 장소 변경 조율",
+        detail: "중앙대에서 행사를 열기 어려워지자 한성대 회장에게 장소 협조를 직접 요청했습니다. 강의실 수와 수용 인원을 조율해 본행사와 소그룹 활동 공간을 확보했고, 한성대학교에서 약 100명이 참석한 행사를 성공적으로 마무리했습니다.",
+      },
+    ],
+  },
 ];
 
 const headingClass =
-  "flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3";
-const subHeadingClass = "font-bold text-gray-900 mb-3";
+  "mb-5 border-l-4 border-purple-500 pl-3 text-xl font-bold leading-snug tracking-tight text-gray-950";
+const subHeadingClass = "text-lg font-bold leading-snug text-gray-950";
 
-function BulletList({ items }: { items: string[] }) {
+function BulletList({ items }: { items: { role: string; detail: string }[] }) {
   return (
-    <ul className="space-y-2 text-sm text-gray-600">
-      {items.map((item) => (
-        <li key={item} className="flex gap-2">
-          <FaCheckCircle className="mt-1 shrink-0 text-xs text-gray-300" />
-          <span>{item}</span>
+    <ul className="space-y-4 leading-relaxed text-gray-600">
+      {items.map(({ role, detail }) => (
+        <li key={role} className="flex gap-2">
+          <FaCheckCircle
+            aria-hidden="true"
+            className="mt-1 shrink-0 text-xs text-purple-500"
+          />
+          <div>
+            <strong className="block font-semibold text-gray-950">{role}</strong>
+            <p className="mt-1">{detail}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -128,93 +207,225 @@ function CardImage({ src, caption }: { src: string; caption: string }) {
 
 export default function UMC11thDetail() {
   return (
-    <div className="animate-fade-in-up flex flex-col gap-10 pb-4">
-      <div className="border-b border-gray-200 pb-4">
-        <div className="flex items-center gap-3 mb-1">
-          <FaUsersCog className="text-3xl text-purple-500 shrink-0" />
-          <h2 className="text-3xl font-bold text-gray-900">
-            UMC 11th HUFS President
-          </h2>
-        </div>
-        <div className="flex items-center gap-2 mt-2">
-          <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">
-            Period
-          </span>
-          <p className="text-sm text-gray-500">2026.09 ~ 2027.02</p>
-        </div>
-      </div>
+    <article className="@container animate-fade-in-up break-keep pb-4 text-gray-700">
+      <header>
+        <p className="text-sm font-semibold tabular-nums text-purple-700">
+          2026.09 ~ 2027.02
+        </p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-950 @lg:text-4xl">
+          한국외대 UMC 11기 회장
+        </h2>
+        <p className="mt-4 max-w-prose leading-relaxed">
+          대학생 연합 IT 동아리 UMC에서 9기 Web 챌린저와 10기 Web 파트장을 거쳐
+          한국외대 회장에 선출됐습니다. <strong>교내 운영과 신입 부원 선발</strong>을
+          총괄합니다. 교내 세션 3회를 기획했고 수달지부 PM 데이의 기획과
+          진행을 맡았습니다.
+        </p>
+        <p className="mt-4 text-sm text-gray-600">
+          <span className="font-semibold text-gray-800">UMC 11기 전체</span>
+          {" · 약 22개 대학"}
+        </p>
+        <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-purple-100 bg-purple-100 @lg:grid-cols-4">
+          {summary.map(([label, value]) => (
+            <div
+              key={label}
+              className="flex flex-col-reverse gap-1 bg-purple-50 px-4 py-3 @lg:py-4"
+            >
+              <dt className="text-sm font-medium text-gray-600">{label}</dt>
+              <dd className="text-xl font-bold tracking-tight text-purple-950 @lg:text-2xl">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </header>
 
-      <div className="flex flex-col gap-12 text-gray-700 leading-relaxed break-keep">
-        <section>
-          <h3 className={headingClass}>활동 개요</h3>
-          <p className="text-lg">
-            대학생 연합 IT 동아리 UMC 11기에서 정회원 25명의 투표로{" "}
-            <strong>한국외대 회장</strong>에 선출되어 캠퍼스 운영을 총괄하고
-            있습니다. 9기 Web 챌린저, 10기 Web 파트장에 이어 이번 기수에는
-            운영 전반을 맡았습니다.
-          </p>
-          <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {summary.map(([label, value]) => (
+      <nav
+        aria-label="회장 활동 목차"
+        className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-1 border-y border-gray-200 py-2"
+      >
+        {sections.map(([id, label]) => (
+          <a
+            key={id}
+            href={`#umc11-${id}`}
+            className="flex items-center gap-1.5 rounded py-2 text-sm font-semibold text-gray-700 transition-colors hover:text-purple-700 focus-visible:outline-2 focus-visible:outline-purple-500"
+          >
+            {label}
+            <FaArrowDown
+              aria-hidden="true"
+              className="text-[10px] text-purple-600"
+            />
+          </a>
+        ))}
+      </nav>
+
+      <div className="mt-8 flex flex-col gap-10 leading-relaxed @lg:gap-12">
+        <section id="umc11-operations" className="scroll-mt-24">
+          <h3 className={headingClass}>캠퍼스 운영</h3>
+          <dl className="divide-y divide-gray-200 border-y border-gray-200">
+            {operations.map(([label, description]) => (
               <div
                 key={label}
-                className="rounded-xl border border-gray-200 bg-white p-4"
+                className="grid gap-1.5 py-3 @lg:grid-cols-[7.5rem_minmax(0,1fr)] @lg:gap-4 @lg:py-4"
               >
-                <dt className="text-xs font-bold text-gray-500">{label}</dt>
-                <dd className="mt-1 text-sm font-bold text-gray-900">
-                  {value}
-                </dd>
+                <dt className="font-bold text-gray-950">{label}</dt>
+                <dd className="text-gray-600">{description}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section>
-          <h3 className={headingClass}>진행 일정</h3>
-          <ol className="relative ml-1.5 border-l border-gray-200">
-            {timeline.map(({ date, title, description, mine, upcoming }) => (
-              <li key={title} className="relative pb-6 pl-6 last:pb-0">
-                <span
-                  className={`absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full ${
-                    upcoming
-                      ? "border-2 border-blue-400 bg-white"
-                      : "bg-blue-500"
-                  }`}
-                />
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-xs font-bold text-blue-600">
-                    {date}
-                  </span>
-                  <h4 className="font-bold text-gray-900">{title}</h4>
-                  {mine && (
-                    <span className="rounded bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700">
-                      직접 진행
-                    </span>
-                  )}
-                  {upcoming && (
-                    <span className="rounded bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-600">
-                      기획 중
-                    </span>
-                  )}
-                </div>
-                <p className="mt-1 text-sm text-gray-600">{description}</p>
-              </li>
+        <section id="umc11-pm-days" className="scroll-mt-24">
+          <h3 className={headingClass}>수달지부 PM 데이 기획·진행</h3>
+          <p className="mb-4 text-gray-700">
+            <strong className="text-gray-900">
+              세미 PM 데이와 본 PM 데이를 모두 직접 기획하고 진행
+            </strong>했습니다.
+            행사 안내용 Notion 페이지를 제작해 일정과 진행 방식을 정리했습니다.
+            4개 대학이 참여하는 수달지부에서 13개 프로젝트 팀 편성을 위해
+            학교별 인원도 조율했습니다.
+          </p>
+          <div className="grid gap-3 @xl:grid-cols-2">
+            {pmDayPlanning.map(({ title, date, items }) => (
+              <div
+                key={title}
+                className="rounded-xl border border-gray-200 bg-white p-4 transition-colors hover:border-purple-400 @lg:p-5"
+              >
+                <header className="mb-4 border-b border-gray-200 pb-3">
+                  <h4 className={subHeadingClass}>{title}</h4>
+                  <p className="mt-1 text-sm font-semibold text-purple-700">{date}</p>
+                </header>
+                <BulletList items={items} />
+              </div>
             ))}
-          </ol>
-        </section>
-
-        <section>
-          <h3 className={headingClass}>운영</h3>
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-            <BulletList items={operations} />
           </div>
         </section>
 
-        <section>
+        <section id="umc11-sessions" className="scroll-mt-24">
+          <h3 className={headingClass}>온보딩 · 세션</h3>
+          <div className="flex flex-col gap-6">
+            <div className="rounded-xl border border-gray-200 p-4 transition-colors hover:border-purple-400 @lg:p-5">
+              <h4 className={subHeadingClass}>
+                신규 부원 OT와 교내 세션 3회
+              </h4>
+              <p className="mt-2 text-gray-600">
+                <strong className="text-gray-900">
+                  교내 세션 3회를 모두 직접 기획
+                </strong>했습니다.
+                1·3차는 다른 운영진이 진행했고, 2차는 직접 진행했습니다.
+              </p>
+              <ol className="mt-3 divide-y divide-gray-100">
+                {onboardingEvents.map(({ date, title, sessionRole }) => (
+                  <li
+                    key={date}
+                    className="grid grid-cols-[3rem_minmax(0,1fr)] gap-2 py-2 text-sm"
+                  >
+                    <span className="font-medium tabular-nums text-gray-600">
+                      {date}
+                    </span>
+                    <div className="flex flex-wrap items-baseline gap-x-2">
+                      <span className="text-gray-900">{title}</span>
+                      {sessionRole && (
+                        <span className="text-xs font-semibold text-purple-700">
+                          {sessionRole}
+                        </span>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-2 border-t border-gray-200 pt-3 text-gray-600">
+                최종 기획안을 Notion에 정리해 운영진에게 공유했습니다. 세션이
+                끝난 뒤에는 참가자들이 내용을 다시 볼 수 있도록 아카이브를
+                만들었습니다.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-purple-100 bg-purple-50/60 p-4 transition-colors hover:border-purple-400 @lg:p-6">
+              <div className="mb-1 flex flex-wrap items-center gap-2">
+                <span className="text-sm font-semibold text-purple-700">
+                  2차 세션 · 09.28 · 직접 기획·진행
+                </span>
+              </div>
+              <h4 className={subHeadingClass}>
+                좋은 프로젝트와 좋은 팀은 어떻게 협업할까
+              </h4>
+              <p className="mt-2 text-gray-600">
+                <strong className="text-gray-900">
+                  기획·디자인·개발 협업 워크숍을 설계하고 진행했습니다.
+                </strong>{" "}
+                좋은 프로젝트를 판단하는 기준과 각 직군의 역할을 설명하고,
+                Notion·Figma·GitHub를 연결해 기획을 구현 과제로 옮기는 방법을
+                실습으로 안내했습니다.
+              </p>
+
+              <h5 className="mb-3 mt-6 border-t border-purple-200 pt-4 font-bold text-gray-950">
+                좋은 협업을 위해 함께 맞춘 세 가지
+              </h5>
+              <dl className="grid gap-2 @xl:grid-cols-3">
+                {agreements.map(([title, description]) => (
+                  <div
+                    key={title}
+                    className="rounded-lg border border-gray-200 bg-white p-3"
+                  >
+                    <dt className="font-semibold text-gray-900">{title}</dt>
+                    <dd className="mt-1 text-sm text-gray-700">
+                      {description}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <h5 className="mb-3 mt-6 border-t border-purple-200 pt-4 font-bold text-gray-950">
+                팀별 미니 프로젝트 · 3개 팀, 1시간
+              </h5>
+              <ol className="grid grid-cols-2 gap-2 @xl:grid-cols-4">
+                {miniProjectSteps.map(([title, description], index) => (
+                  <li
+                    key={title}
+                    className="rounded-lg border border-gray-200 bg-white p-3"
+                  >
+                    <p className="text-sm font-semibold text-gray-900">
+                      {index + 1}. {title}
+                    </p>
+                    <p className="mt-1 text-xs text-gray-600">{description}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-3 text-gray-600">
+                팀원의 회의 참여를 돕는 웹 기능을 실습 과제로 정했습니다.
+                3개 팀이 직군별로 역할을 나눠 User Story부터 구현 이슈까지
+                구체화하도록 실습을 이끌고, 만든 화면과 설계 의도를 팀별로
+                공유하는 시간도 진행했습니다.
+              </p>
+
+              <div className="mt-6 grid grid-cols-2 gap-3 @xl:grid-cols-4">
+                {sessionImages.map(([src, caption]) => (
+                  <CardImage key={caption} src={src} caption={caption} />
+                ))}
+              </div>
+              <p className="mt-3 text-right text-xs text-gray-600">
+                세션 후 제작한 회고 카드
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="umc11-recruiting" className="scroll-mt-24">
           <h3 className={headingClass}>리크루팅</h3>
-          <div className="flex flex-col gap-8">
-            <div>
+          <div className="divide-y divide-gray-200">
+            <div className="pb-5">
+              <h4 className={subHeadingClass}>서류·면접 운영</h4>
+              <p className="mt-2 text-gray-600">
+                파트별 서류 검토와 면접을 맡을 운영진을 배정하고, 면접에서 함께
+                쓸 공통 질문을 작성했습니다. 지원자와 면접관의 가능 시간을
+                Notion에서 취합해 면접 일정을 조율했습니다.
+              </p>
+            </div>
+
+            <div className="py-5">
               <h4 className={subHeadingClass}>외대 UMC 로고 리뉴얼</h4>
-              <div className="flex items-center gap-4">
+              <div className="mt-3 flex items-center gap-4">
                 <figure className="flex-1">
                   <img
                     src={logoBefore}
@@ -227,7 +438,10 @@ export default function UMC11thDetail() {
                     이전 로고
                   </figcaption>
                 </figure>
-                <FaArrowRight className="shrink-0 text-gray-300" />
+                <FaArrowRight
+                  aria-hidden="true"
+                  className="shrink-0 text-gray-400"
+                />
                 <figure className="flex-1">
                   <img
                     src={logoAfter}
@@ -243,13 +457,13 @@ export default function UMC11thDetail() {
               </div>
             </div>
 
-            <div>
+            <div className="pt-5">
               <h4 className={subHeadingClass}>모집 홍보물 제작 · 추가모집</h4>
-              <p className="mb-4 text-sm text-gray-600">
+              <p className="mb-4 mt-2 text-gray-600">
                 모집 일정과 활동 정보를 카드 형태로 만들어 안내했고, 서류 모집이
                 끝난 뒤 추가모집을 한 차례 더 진행했습니다.
               </p>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 @lg:grid-cols-3">
                 {recruitImages.map(([src, caption]) => (
                   <CardImage key={caption} src={src} caption={caption} />
                 ))}
@@ -258,100 +472,38 @@ export default function UMC11thDetail() {
           </div>
         </section>
 
-        <section>
-          <h3 className={headingClass}>온보딩 · 세션</h3>
-          <div className="flex flex-col gap-8">
-            <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[1fr_220px]">
-              <div>
-                <h4 className={subHeadingClass}>교내 OT와 세션 3회</h4>
-                <p className="text-sm text-gray-600">
-                  OT로 11기 활동을 시작하고, 신규 부원 세션을 세 번
-                  운영했습니다. Git 협업, 다직군 협업, AI로 MVP 구체화 순서로
-                  진행했고 2회차는 직접 맡았습니다.
-                </p>
-              </div>
-              <div className="mx-auto w-full max-w-[220px]">
-                <CardImage src={otReview} caption="교내 OT 회고" />
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-blue-100 bg-blue-50/50 p-6">
-              <div className="mb-1 flex flex-wrap items-center gap-2">
-                <span className="rounded bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-700">
-                  2차 세션 · 09.28 · 직접 진행
+        <section id="umc11-timeline" className="scroll-mt-24">
+          <h3 className={headingClass}>활동 일정</h3>
+          <ol className="divide-y divide-gray-200 border-y border-gray-200">
+            {timeline.map(({ date, title, description, sessionRole, upcoming }) => (
+              <li
+                key={title}
+                className="grid gap-1.5 py-3 @lg:grid-cols-[5rem_minmax(0,1fr)] @lg:gap-4"
+              >
+                <span className="text-sm font-semibold tabular-nums text-purple-700">
+                  {date}
                 </span>
-              </div>
-              <h4 className="text-lg font-bold text-gray-900">
-                좋은 프로젝트와 좋은 팀은 어떻게 협업할까
-              </h4>
-              <p className="mt-2 text-sm text-gray-600">
-                좋은 프로젝트를 판단하는 기준과 PM·Designer·Developer의 역할을
-                알아보고, Notion·Figma·GitHub가 하나의 협업 흐름으로 이어지는
-                과정을 함께 살펴봤습니다.
-              </p>
-
-              <p className="mb-3 mt-6 text-xs font-bold text-gray-500">
-                좋은 협업을 위해 함께 맞춘 세 가지
-              </p>
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                {agreements.map(([title, description], index) => (
-                  <div
-                    key={title}
-                    className="rounded-lg border border-gray-200 bg-white p-4"
-                  >
-                    <span className="text-xs font-bold text-blue-600">
-                      0{index + 1}
-                    </span>
-                    <p className="mt-1 font-bold text-gray-900">{title}</p>
-                    <p className="mt-1 text-sm text-gray-600">{description}</p>
-                  </div>
-                ))}
-              </div>
-
-              <p className="mb-3 mt-6 text-xs font-bold text-gray-500">
-                팀별 미니 프로젝트 — 3개 팀, 1시간
-              </p>
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                {miniProjectSteps.map(([title, description], index) => (
-                  <div
-                    key={title}
-                    className="relative rounded-lg border border-gray-200 bg-white p-4"
-                  >
-                    <p className="text-sm font-bold text-gray-900">{title}</p>
-                    <p className="mt-1 text-xs text-gray-600">{description}</p>
-                    {index < miniProjectSteps.length - 1 && (
-                      <span className="absolute -right-2.5 top-1/2 z-10 hidden -translate-y-1/2 text-gray-400 md:block">
-                        →
+                <div>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <h4 className="font-bold text-gray-950">{title}</h4>
+                    {sessionRole && (
+                      <span className="text-xs font-semibold text-purple-700">
+                        {sessionRole}
+                      </span>
+                    )}
+                    {upcoming && (
+                      <span className="text-xs font-semibold text-gray-600">
+                        기획 중
                       </span>
                     )}
                   </div>
-                ))}
-              </div>
-              <p className="mt-3 text-sm text-gray-600">
-                "회의에 팀원들이 더 빠르고 적극적으로 참여하도록 만드는 웹
-                기능"을 주제로 각 팀이 역할을 나눠 위 순서로 정리했고, 만든
-                화면과 함께 왜 그렇게 구현했는지를 발표했습니다.
-              </p>
-
-              <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
-                {sessionImages.map(([src, caption]) => (
-                  <CardImage key={caption} src={src} caption={caption} />
-                ))}
-              </div>
-              <p className="mt-3 text-right text-xs text-gray-400">
-                세션 후 제작한 회고 카드
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h3 className={headingClass}>대외</h3>
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-            <BulletList items={external} />
-          </div>
+                  <p className="mt-1 text-sm text-gray-700">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
       </div>
-    </div>
+    </article>
   );
 }

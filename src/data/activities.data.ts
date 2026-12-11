@@ -1,12 +1,12 @@
 import type { Activity } from "../types/activity.types";
 import {
+  FaBullhorn,
   FaChalkboardTeacher,
   FaLaptopCode,
   FaLeaf,
-  FaUserFriends,
+  FaLightbulb,
   FaPenNib,
-  FaRocket,
-  FaUsersCog,
+  FaSitemap,
 } from "react-icons/fa";
 import UMCDetail from "../pages/activities/components/details/UMCDetail";
 import UMC10thDetail from "../pages/activities/components/details/UMC10thDetail";
@@ -28,7 +28,7 @@ export const ACTIVITIES: Activity[] = [
       { name: "Organization", colorClass: "bg-gray-100 text-gray-700" },
       { name: "Community", colorClass: "bg-gray-100 text-gray-700" },
     ],
-    icon: FaUsersCog,
+    icon: FaSitemap,
     iconClass: "text-purple-500",
     accentColor: "purple",
     sortDate: "2026.09",
@@ -39,12 +39,12 @@ export const ACTIVITIES: Activity[] = [
     title: "HUFS Start-up Platform",
     period: "2026.09 ~ 2027.02",
     description:
-      "교내 학생창업팀으로 선정되어 PLIMAP을 창업 아이템으로 준비하고 있습니다. 경쟁 서비스 분석과 실사용 검증을 중심으로 사업화를 기획하고 있습니다.",
+      "한국외대 글로벌창업지원단의 학생창업팀 육성 프로그램에 PLIMAP이 선정되었습니다. 팀원으로 참여해 경쟁 서비스 분석과 실사용 검증을 중심으로 사업화를 준비하고 있습니다.",
     tags: [
       { name: "Startup", colorClass: "bg-gray-100 text-gray-700" },
       { name: "Business Planning", colorClass: "bg-gray-100 text-gray-700" },
     ],
-    icon: FaRocket,
+    icon: FaLightbulb,
     iconClass: "text-blue-500",
     accentColor: "blue",
     sortDate: "2026.09",
@@ -61,7 +61,7 @@ export const ACTIVITIES: Activity[] = [
       { name: "Mentoring", colorClass: "bg-gray-100 text-gray-700" },
       { name: "Team Project", colorClass: "bg-gray-100 text-gray-700" },
     ],
-    icon: FaLaptopCode,
+    icon: FaChalkboardTeacher,
     iconClass: "text-blue-500",
     accentColor: "blue",
     sortDate: "2026.03",
@@ -94,7 +94,7 @@ export const ACTIVITIES: Activity[] = [
       { name: "Code Review", colorClass: "bg-gray-100 text-gray-700" },
       { name: "Team Project", colorClass: "bg-gray-100 text-gray-700" },
     ],
-    icon: FaChalkboardTeacher,
+    icon: FaLaptopCode,
     iconClass: "text-blue-500",
     accentColor: "blue",
     sortDate: "2025.09",
@@ -105,13 +105,13 @@ export const ACTIVITIES: Activity[] = [
     title: "학과 1학년 대표",
     period: "2023.03 ~ 2023.12",
     description:
-      "학과 행사 기획 및 운영, 책임감 있는 예산 관리와 소통을 통해 조직의 목표를 달성했습니다.",
+      "해오름식에서 1학년 전원이 참여하는 무대를 기획하고, 동기 MT의 숙소 예약과 예산 편성을 맡았습니다.",
     tags: [
       { name: "Leadership", colorClass: "bg-gray-100 text-gray-700" },
       { name: "Responsibility", colorClass: "bg-gray-100 text-gray-700" },
       { name: "Communication", colorClass: "bg-gray-100 text-gray-700" },
     ],
-    icon: FaUserFriends,
+    icon: FaBullhorn,
     iconClass: "text-green-500",
     accentColor: "green",
     sortDate: "2023.03",
