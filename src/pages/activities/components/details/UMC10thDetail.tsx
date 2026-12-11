@@ -1,4 +1,7 @@
 import { FaCheckCircle, FaChalkboardTeacher } from "react-icons/fa";
+import completionPdf from "../../../../assets/Activities/UMC/umc10-completion.pdf";
+import appreciationPdf from "../../../../assets/Activities/UMC/umc10-web-leader-appreciation.pdf";
+import ActivityDocuments from "../ActivityDocuments";
 
 export default function UMC10thDetail() {
   return (
@@ -15,7 +18,7 @@ export default function UMC10thDetail() {
           <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded">
             Period
           </span>
-          <p className="text-sm text-gray-500">2026.03 ~</p>
+          <p className="text-sm text-gray-500">2026.03 ~ 2026.08</p>
         </div>
       </div>
 
@@ -23,23 +26,23 @@ export default function UMC10thDetail() {
         {/* 활동 개요 */}
         <div>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 활동 개요
+            활동 개요
           </h3>
 
           <div className="flex flex-col gap-4">
             <p className="text-lg text-gray-700">
               대학생 연합 IT 동아리{" "}
               <strong>한국외대 UMC 10기 Web 파트장</strong>
-              으로 임명되어 활동하고 있습니다. 이전 기수의 경험을 바탕으로, 신입
+              으로 임명되어 활동했습니다. 이전 기수의 경험을 바탕으로, 신입
               챌린저들의 워크북 학습을 지도하고 매주 정기 세션을 통해 React,
               TypeScript 등 프론트엔드 핵심 기술 스택의 기초를 다질 수 있도록
-              코드 리뷰와 피드백을 제공하고 있습니다.
+              코드 리뷰와 피드백을 제공했습니다.
             </p>
 
             <div className="bg-blue-50 p-5 rounded-xl border border-blue-100">
               <p className="text-blue-800 text-sm leading-relaxed">
-                구성원들이 함께 성장하는 <strong>협업의 즐거움</strong>을 느끼며
-                프로젝트를 준비할 수 있도록 가이드하는 데 집중했습니다.
+                스터디에서 다룬 React 개념을 팀 프로젝트에 적용할 수 있도록
+                코드 리뷰와 협업 가이드를 제공했습니다.
               </p>
             </div>
           </div>
@@ -47,8 +50,8 @@ export default function UMC10thDetail() {
 
         {/* 주요 역할 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mt-4 mb-6 border-l-4 border-yellow-500 pl-3">
-            💡 주요 역할 & 책임
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mt-4 mb-6 border-l-4 border-blue-500 pl-3">
+            주요 역할 & 책임
           </h3>
 
           <div className="grid grid-cols-1 gap-5">
@@ -74,13 +77,11 @@ export default function UMC10thDetail() {
               <ul className="text-sm text-gray-600 bg-gray-50 p-3 rounded-lg space-y-1">
                 <li className="flex items-center gap-2">
                   <FaCheckCircle className="text-yellow-500 text-xs" />
-                  코드 리뷰를 통한 <strong>Clean Code</strong> 및 최신 트렌드
-                  전수
+                  워크북 과제의 코드를 리뷰하고 개선 방향을 제안
                 </li>
                 <li className="flex items-center gap-2">
                   <FaCheckCircle className="text-yellow-500 text-xs" />
-                  챌린저들의 <strong>병목 현상(Bottleneck)</strong> 해결 및 동기
-                  부여
+                  스터디에서 챌린저들이 막힌 부분을 함께 검토
                 </li>
               </ul>
             </div>
@@ -147,8 +148,7 @@ export default function UMC10thDetail() {
                 </li>
                 <li className="flex items-center gap-2">
                   <FaCheckCircle className="text-yellow-500 text-xs" />
-                  소속감 향상 및 <strong>협업의 즐거움</strong>을 느낄 수 있는
-                  지속적인 파트 네트워킹 관리
+                  파트원의 스터디 참여와 팀 프로젝트 준비 지원
                 </li>
               </ul>
             </div>
@@ -157,8 +157,8 @@ export default function UMC10thDetail() {
 
         {/* 배운 점 & 성장 포인트 */}
         <div>
-          <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 flex items-center gap-2 border-l-4 border-purple-500 pl-3">
-            🚀 Growth Point
+          <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 flex items-center gap-2 border-l-4 border-blue-500 pl-3">
+            Growth Point
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -199,6 +199,13 @@ export default function UMC10thDetail() {
             </div>
           </div>
         </div>
+
+        <ActivityDocuments
+          documents={[
+            { href: completionPdf, label: "UMC 10기 수료증" },
+            { href: appreciationPdf, label: "UMC 10기 Web 파트장 공로장" },
+          ]}
+        />
       </div>
     </div>
   );

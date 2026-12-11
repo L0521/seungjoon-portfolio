@@ -1,4 +1,10 @@
-import { FaGithub, FaInstagram } from "react-icons/fa";
+import {
+  FaEnvelope,
+  FaGithub,
+  FaInstagram,
+  FaPhoneAlt,
+  FaUniversity,
+} from "react-icons/fa";
 import { SiTistory } from "react-icons/si";
 
 interface ContactProps {
@@ -23,7 +29,7 @@ export default function Contact({
         } flex text-sm text-gray-600`}
       >
         <li className="flex items-start gap-2 select-none">
-          <span className="shrink-0 text-xs mt-0.5">🏫</span>
+          <FaUniversity className="shrink-0 text-xs mt-1 text-gray-400" />
           <span
             className={`${isCompact ? "text-[10px] leading-tight" : ""} tracking-tight whitespace-break-spaces`}
           >
@@ -31,13 +37,13 @@ export default function Contact({
           </span>
         </li>
         <li className="flex items-center gap-2">
-          <span className="shrink-0 select-none text-xs">📧</span>
+          <FaEnvelope className="shrink-0 text-xs text-gray-400" />
           <span className={isCompact ? "text-[10px]" : ""}>
             sj020521@naver.com
           </span>
         </li>
         <li className="flex items-center gap-2">
-          <span className="shrink-0 select-none text-xs">📞</span>
+          <FaPhoneAlt className="shrink-0 text-xs text-gray-400" />
           <span className={`${isCompact ? "text-[10px]" : ""} tracking-wide`}>
             010-9191-3396
           </span>

@@ -1,4 +1,6 @@
 import { FaCheckCircle, FaChalkboardTeacher } from "react-icons/fa";
+import completionPdf from "../../../../assets/Activities/UMC/umc9-completion.pdf";
+import ActivityDocuments from "../ActivityDocuments";
 
 export default function UMCDetail() {
   return (
@@ -23,7 +25,7 @@ export default function UMCDetail() {
         {/* 활동 개요 */}
         <div>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 활동 개요
+            활동 개요
           </h3>
 
           <div className="flex flex-col gap-4">
@@ -49,8 +51,8 @@ export default function UMCDetail() {
 
         {/* 주요 경험 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mt-4 mb-6 border-l-4 border-yellow-500 pl-3">
-            💡 주요 경험 & 활동
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mt-4 mb-6 border-l-4 border-blue-500 pl-3">
+            주요 경험 & 활동
           </h3>
 
           <div className="grid grid-cols-1 gap-5">
@@ -162,8 +164,8 @@ export default function UMCDetail() {
 
         {/* 배운 점 & 성장 포인트 */}
         <div>
-          <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 flex items-center gap-2 border-l-4 border-purple-500 pl-3">
-            🚀 Growth Point
+          <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 flex items-center gap-2 border-l-4 border-blue-500 pl-3">
+            Growth Point
             <span className="text-sm font-normal text-gray-400 ml-1">
               : 개발자 역량과의 연결고리
             </span>
@@ -212,6 +214,10 @@ export default function UMCDetail() {
             </div>
           </div>
         </div>
+
+        <ActivityDocuments
+          documents={[{ href: completionPdf, label: "UMC 9기 수료증" }]}
+        />
       </div>
     </div>
   );

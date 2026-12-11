@@ -32,7 +32,7 @@ export default function CSSpringBootDetail() {
         {/* 활동 개요 */}
         <div>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 활동 개요
+            활동 개요
           </h3>
 
           <div className="flex flex-col gap-4">
@@ -56,8 +56,8 @@ export default function CSSpringBootDetail() {
 
         {/* 주요 학습 내용 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mt-4 mb-6 border-l-4 border-yellow-500 pl-3">
-            💡 주요 학습 내용
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mt-4 mb-6 border-l-4 border-blue-500 pl-3">
+            주요 학습 내용
           </h3>
 
           <div className="grid grid-cols-1 gap-5">
@@ -233,8 +233,8 @@ export default function CSSpringBootDetail() {
 
         {/* 배운 점 & 성장 포인트 */}
         <div>
-          <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 flex items-center gap-2 border-l-4 border-purple-500 pl-3">
-            🚀 Growth Point
+          <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 flex items-center gap-2 border-l-4 border-blue-500 pl-3">
+            Growth Point
           </h3>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

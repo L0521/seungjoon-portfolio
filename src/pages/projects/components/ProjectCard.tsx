@@ -1,24 +1,37 @@
 import { memo } from "react";
+import { Link } from "react-router-dom";
 import { FaChevronRight } from "react-icons/fa";
-import type { Project } from "../../../types/project.types";
+import TechChip from "../../../components/TechChip";
+import type { Project, ProjectStatus } from "../../../types/project.types";
+
+// 점 깜빡임(pulse)은 출시가 임박했을 때만 사용
+const STATUS_BADGE: Partial<
+  Record<ProjectStatus, { label: string; pulse: boolean }>
+> = {
+  launching: { label: "출시 임박", pulse: true },
+  upcoming: { label: "출시 예정", pulse: false },
+};
 
 interface ProjectCardProps {
   project: Project;
-  onClick: () => void;
+  listEntryKey: string;
   animationDelay: string;
 }
 
 const ProjectCard = memo(function ProjectCard({
   project,
-  onClick,
+  listEntryKey,
   animationDelay,
 }: ProjectCardProps) {
+  const badge = project.status ? STATUS_BADGE[project.status] : undefined;
+
   return (
     <div>
-      <div
-        onClick={onClick}
+      <Link
+        to={`/projects/${project.id}`}
+        state={{ listEntryKey }}
         style={{ animationDelay }}
-        className="relative animate-fade-in-up flex flex-col gap-4 p-6 border rounded-2xl border-gray-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all bg-white cursor-pointer group"
+        className="relative animate-fade-in-up flex flex-col gap-4 p-6 border rounded-2xl border-gray-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all bg-white cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
       >
         {/* 상단: 로고 또는 제목 + period */}
         <div className="flex justify-between items-start gap-2">
@@ -27,7 +40,7 @@ const ProjectCard = memo(function ProjectCard({
               <img
                 src={project.thumbnail}
                 alt={`${project.title} logo`}
-                className="h-7 w-auto object-contain object-left"
+                className={`${project.id === "plimap" ? "h-6" : "h-7"} w-auto object-contain object-left`}
                 loading="lazy"
                 decoding="async"
               />
@@ -37,16 +50,18 @@ const ProjectCard = memo(function ProjectCard({
               </h3>
             )}
 
-            {/* 출시 임박 뱃지만 표시 */}
-            {project.status === "launching" && (
+            {/* 출시 임박 / 출시 예정 뱃지만 표시 */}
+            {badge && (
               <span className="inline-flex items-center gap-1.5 self-start px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-50 text-orange-600 border border-orange-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-                출시 임박
+                <span
+                  className={`w-1.5 h-1.5 rounded-full bg-orange-500 ${badge.pulse ? "animate-pulse" : ""}`}
+                />
+                {badge.label}
               </span>
             )}
           </div>
 
-          <span className="text-sm text-gray-400 text-right shrink-0 mt-1">
+          <span className="text-sm text-gray-500 text-right shrink-0 mt-1">
             {project.period}
           </span>
         </div>
@@ -57,22 +72,18 @@ const ProjectCard = memo(function ProjectCard({
         </p>
 
         {/* 기술 스택 + 화살표 */}
-        <div className="flex justify-between items-end">
-          <div className="flex flex-wrap gap-2 mt-2">
+        <div className="mt-2 flex items-end justify-between gap-3">
+          <div className="flex min-w-0 flex-1 flex-wrap gap-2">
             {project.techStack.map((tech) => (
-              <span
-                key={tech.name}
-                className={`px-3 py-1 rounded-full text-sm font-medium ${tech.colorClass}`}
-              >
-                {tech.name}
-              </span>
+              <TechChip key={tech} name={tech} />
             ))}
           </div>
-          <div className="absolute bottom-6 right-6 text-gray-300 group-hover:text-blue-500 transition-colors">
-            <FaChevronRight />
-          </div>
+          <FaChevronRight
+            aria-hidden="true"
+            className="mb-1.5 shrink-0 text-gray-400 transition-colors group-hover:text-blue-500"
+          />
         </div>
-      </div>
+      </Link>
     </div>
   );
 });

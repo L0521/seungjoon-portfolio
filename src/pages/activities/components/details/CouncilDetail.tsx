@@ -22,7 +22,7 @@ export default function CouncilDetail() {
         {/* 역할 및 책임 */}
         <div>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 역할 및 책임
+            역할 및 책임
           </h3>
 
           <div className="flex flex-col md:flex-row gap-6 items-start">
@@ -66,8 +66,8 @@ export default function CouncilDetail() {
 
         {/* 주요 프로젝트 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 mt-4 border-l-4 border-green-500 pl-3">
-            ✅ 주요 프로젝트 및 성과
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 mt-4 border-l-4 border-blue-500 pl-3">
+            주요 프로젝트 및 성과
           </h3>
 
           <div className="space-y-6 ">
@@ -149,8 +149,8 @@ export default function CouncilDetail() {
 
         {/* 배운 점 & 성장 */}
         <div>
-          <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 flex items-center gap-2 border-l-4 border-purple-500 pl-3">
-            🚀 Growth Point
+          <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 flex items-center gap-2 border-l-4 border-blue-500 pl-3">
+            Growth Point
             <span className="text-sm font-normal text-gray-400 ml-1">
               : 개발자 역량과의 연결고리
             </span>

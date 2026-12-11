@@ -1,18 +1,18 @@
 import type { ComponentType } from "react";
 
-export interface TechBadge {
-  name: string;
-  colorClass: string;
-}
-
-export type ProjectStatus = "in-progress" | "launching" | "completed";
+export type ProjectStatus =
+  | "in-progress"
+  | "upcoming"
+  | "launching"
+  | "completed";
 
 export interface Project {
   id: string;
   title: string;
   period: string;
   description: string;
-  techStack: TechBadge[];
+  /** 기술 이름 목록. 칩 색은 data/techColors.ts에서 이름으로 정한다 */
+  techStack: string[];
   sortDate: string;
   thumbnail?: string;
   status?: ProjectStatus;

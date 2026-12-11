@@ -193,7 +193,7 @@ export default function KkeutmwoDetail() {
         {/* 프로젝트 개요 */}
         <div>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 프로젝트 개요
+            프로젝트 개요
           </h3>
           <div className="flex flex-col gap-4">
             <p className="text-lg text-gray-700">
@@ -220,8 +220,8 @@ export default function KkeutmwoDetail() {
 
         {/* 현재 진행 상황 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-2 border-l-4 border-orange-400 pl-3">
-            📱 현재 진행 상황
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-2 border-l-4 border-blue-500 pl-3">
+            현재 진행 상황
           </h3>
           <p className="text-sm text-gray-500 mb-5">
             디자인 시스템 확정 및 핵심 화면 개발 진행 중
@@ -234,8 +234,8 @@ export default function KkeutmwoDetail() {
 
         {/* 기술 스택 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-green-500 pl-3">
-            🛠 사용 기술 및 선정 이유
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            사용 기술 및 선정 이유
           </h3>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {techStack.map((tech, i) => (
@@ -257,8 +257,8 @@ export default function KkeutmwoDetail() {
 
         {/* 주요 해결 과제 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-purple-500 pl-3">
-            🔑 주요 해결 과제
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            주요 해결 과제
           </h3>
           <div className="flex flex-col gap-3">
             {challenges.map((item, i) => (

@@ -1,11 +1,10 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { FaLayerGroup } from "react-icons/fa";
 import { PROJECTS } from "../../data/projects.data";
 import ProjectCard from "./components/ProjectCard";
-import ContinuousCard from "./components/ContinuousCard";
 
 export default function Projects() {
-  const navigate = useNavigate();
+  const { key: listEntryKey } = useLocation();
 
   const sorted = [...PROJECTS].sort((a, b) =>
     b.sortDate.localeCompare(a.sortDate)
@@ -18,7 +17,7 @@ export default function Projects() {
           <FaLayerGroup className="text-xl text-blue-500" />
           <h3 className="font-bold text-3xl tracking-tight">Projects</h3>
         </div>
-        <p className="text-gray-500 text-sm md:text-base leading-relaxed">
+        <p className="text-gray-500 text-sm md:text-base leading-relaxed break-keep">
           아이디어 및 배포, 고민의 흔적이 담긴 작업물입니다.
         </p>
       </div>
@@ -31,14 +30,11 @@ export default function Projects() {
           >
             <ProjectCard
               project={project}
-              onClick={() => navigate(`/projects/${project.id}`)}
+              listEntryKey={listEntryKey}
               animationDelay={`${(index + 1) * 100}ms`}
             />
           </div>
         ))}
-        <div className="transform transition duration-300 hover:-translate-y-1">
-          <ContinuousCard />
-        </div>
       </div>
     </div>
   );

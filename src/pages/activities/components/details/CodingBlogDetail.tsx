@@ -21,7 +21,7 @@ export default function CodingBlogDetail() {
         {/* 블로그 개설 배경 */}
         <div>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 블로그 개설 배경
+            블로그 개설 배경
           </h3>
 
           <div className="flex flex-col gap-4">
@@ -46,8 +46,8 @@ export default function CodingBlogDetail() {
 
         {/* 주요 포스팅 주제 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 mt-4 border-l-4 border-green-500 pl-3">
-            ✍️ 주요 포스팅 주제
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 mt-4 border-l-4 border-blue-500 pl-3">
+            주요 포스팅 주제
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -103,8 +103,8 @@ export default function CodingBlogDetail() {
 
         {/* 배운 점 & 성장 */}
         <div>
-          <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 flex items-center gap-2 border-l-4 border-purple-500 pl-3">
-            🚀 Growth Point
+          <h3 className="text-xl font-bold text-gray-900 mb-6 mt-4 flex items-center gap-2 border-l-4 border-blue-500 pl-3">
+            Growth Point
             <span className="text-sm font-normal text-gray-400 ml-1">
               : 개발자 역량과의 연결고리
             </span>

@@ -38,7 +38,7 @@ export default function ProovyDetail() {
         {/* 프로젝트 개요 */}
         <div>
           <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
-            📌 프로젝트 개요
+            프로젝트 개요
           </h3>
 
           <div className="flex flex-col gap-8">
@@ -103,8 +103,8 @@ export default function ProovyDetail() {
 
         {/* 주요 화면 Showcase */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-yellow-500 pl-3">
-            📸 주요 화면 미리보기
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            주요 화면 미리보기
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-3">
@@ -140,8 +140,8 @@ export default function ProovyDetail() {
 
         {/* 🛠 기술 선정 이유 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-green-500 pl-3">
-            🛠 기술 선정 이유 및 전략
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-blue-500 pl-3">
+            기술 선정 이유 및 전략
           </h3>
 
           <div className="grid grid-cols-1 gap-4">
@@ -229,8 +229,8 @@ export default function ProovyDetail() {
 
         {/* 📦 주요 의존성 및 라이브러리 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-purple-500 pl-3">
-            📦 주요 의존성 및 라이브러리
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-blue-500 pl-3">
+            주요 의존성 및 라이브러리
           </h3>
 
           <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm">
@@ -302,8 +302,8 @@ export default function ProovyDetail() {
 
         {/* 📂 프로젝트 폴더 구조 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-yellow-500 pl-3">
-            📂 아키텍처 및 폴더 구조
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-blue-500 pl-3">
+            아키텍처 및 폴더 구조
           </h3>
           <div className="bg-gray-900 rounded-xl p-8 shadow-inner overflow-hidden border-2 border-gray-800">
             <pre className="text-gray-400 text-sm font-mono leading-relaxed overflow-x-auto selection:bg-blue-500/30">
@@ -324,8 +324,8 @@ export default function ProovyDetail() {
 
         {/* 트러블 슈팅 */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-red-500 pl-3">
-            🔥 트러블 슈팅 (Troubleshooting)
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-6 border-l-4 border-blue-500 pl-3">
+            트러블 슈팅 (Troubleshooting)
           </h3>
 
           <div className="flex flex-col gap-6">
@@ -350,9 +350,9 @@ export default function ProovyDetail() {
                   <span className="font-bold text-blue-600 rounded bg-blue-50 mr-2">
                     Solution
                   </span>
-                  GitHub Status 확인을 통해 서버 장애임을 파악한 후, 보안 인증
-                  초기화를 위해 <strong>SSH 키 재생성 및 재등록</strong>을
-                  수행하여 안정적으로 인증을 갱신하고 배포를 재개했습니다.
+                  GitHub Status에서 서비스 장애를 확인했습니다. 배포를 다시
+                  진행하는 과정에서 <strong>SSH 키를 재생성해 등록</strong>했고,
+                  배포가 재개된 것을 확인했습니다.
                 </div>
               </div>
             </div>
@@ -482,8 +482,8 @@ export default function ProovyDetail() {
 
         {/* 주요 화면 Showcase */}
         <div>
-          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-orange-500 pl-3">
-            📸 주요 화면 미리보기
+          <h3 className="flex items-center text-xl font-bold text-gray-900 mb-8 border-l-4 border-blue-500 pl-3">
+            주요 화면 미리보기
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 px-2">
             <div className="flex flex-col gap-4">
