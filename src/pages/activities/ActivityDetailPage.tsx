@@ -2,12 +2,15 @@ import { useParams, useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { useHeaderVisible } from "../../hooks/useHeaderVisible";
 import { getActivityById } from "../../data/activities.data";
+import { AWARDS } from "../../data/about.data";
+import AwardDetail from "./components/details/AwardDetail";
 
 export default function ActivityDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { visible: isHeaderVisible, isTop, isReady } = useHeaderVisible(id);
   const activity = getActivityById(id);
+  const award = AWARDS.find((item) => item.id === id);
 
   return (
     <div className="flex flex-col min-h-full select-none relative">
@@ -36,6 +39,8 @@ export default function ActivityDetail() {
       <div className="animate-fade-in-up px-6 md:px-12 pt-8 pb-12">
         {activity ? (
           <activity.DetailComponent />
+        ) : award ? (
+          <AwardDetail award={award} />
         ) : (
           <p className="text-gray-500">존재하지 않는 활동입니다.</p>
         )}

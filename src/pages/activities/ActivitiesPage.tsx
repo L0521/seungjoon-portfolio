@@ -3,7 +3,7 @@ import { FaUsers } from "react-icons/fa";
 import { ACTIVITIES } from "../../data/activities.data";
 import { AWARDS } from "../../data/about.data";
 import ActivityCard from "./components/ActivityCard";
-import AwardItem from "./components/AwardItem";
+import AwardCard from "./components/AwardCard";
 import ContinuousCard from "./components/ContinuousCard";
 
 export default function Activities() {
@@ -25,13 +25,21 @@ export default function Activities() {
         </p>
       </div>
 
-      <section className="animate-fade-in-up mb-8">
-        <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">
+      <section
+        aria-labelledby="activities-awards-title"
+        className="animate-fade-in-up mb-8"
+      >
+        <h4
+          id="activities-awards-title"
+          className="mb-3 text-lg font-bold tracking-tight text-gray-800"
+        >
           Awards
         </h4>
-        <ul className="border border-gray-200 rounded-2xl bg-white shadow-sm divide-y divide-gray-100">
+        <ul className="divide-y divide-gray-200 overflow-hidden rounded-2xl border-2 border-gray-200 bg-white">
           {AWARDS.map((award) => (
-            <AwardItem key={award.title} award={award} />
+            <li key={award.id}>
+              <AwardCard award={award} />
+            </li>
           ))}
         </ul>
       </section>
