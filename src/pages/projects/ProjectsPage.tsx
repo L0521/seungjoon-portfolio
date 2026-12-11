@@ -2,7 +2,6 @@ import { useNavigate } from "react-router-dom";
 import { FaLayerGroup } from "react-icons/fa";
 import { PROJECTS } from "../../data/projects.data";
 import ProjectCard from "./components/ProjectCard";
-import ContinuousCard from "./components/ContinuousCard";
 
 export default function Projects() {
   const navigate = useNavigate();
@@ -36,9 +35,6 @@ export default function Projects() {
             />
           </div>
         ))}
-        <div className="transform transition duration-300 hover:-translate-y-1">
-          <ContinuousCard />
-        </div>
       </div>
     </div>
   );

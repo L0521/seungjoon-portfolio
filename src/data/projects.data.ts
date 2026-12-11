@@ -17,7 +17,6 @@ export const PROJECTS: Project[] = [
       "여행 영수증을 등록하고 항목별 부담자를 지정해 정산하는 서비스입니다. 모바일 중심 UI와 인증·여행방·영수증 API를 구현하며 프론트엔드와 백엔드를 함께 담당했습니다.",
     techStack: ["React", "TypeScript", "Spring Boot", "MySQL"],
     sortDate: "2026.08",
-    status: "in-progress",
     DetailComponent: OneNDetail,
   },
   {
@@ -29,7 +28,6 @@ export const PROJECTS: Project[] = [
     techStack: ["React", "React Native", "TypeScript", "Google Maps"],
     // 시작월(2026.06)보다 늦게 잡아 대표 프로젝트로 목록 맨 위에 노출
     sortDate: "2026.09",
-    status: "upcoming",
     thumbnail: plimapLogo,
     DetailComponent: PlimapDetail,
   },
@@ -47,10 +45,10 @@ export const PROJECTS: Project[] = [
   {
     id: "harang",
     title: "하랑",
-    period: "2026.01 ~",
+    period: "2026.01 ~ 2026.05",
     description:
-      "1365 웹페이지를 리브랜딩하여, 특정 대상을 타겟으로 UI/UX를 설정한 봉사 신청 웹페이지를 제작하고 있습니다. React와 Spring Boot를 활용하여 첫 풀스택 프로젝트를 진행하고 있습니다.",
-    techStack: ["React", "TypeScript", "Tailwind CSS", "Spring Boot"],
+      "1365 자원봉사 포털을 바탕으로 디자이너와 협업한 프로젝트입니다. 봉사 신청 사이트의 메인 화면 디자인을 React로 구현했습니다.",
+    techStack: ["React", "TypeScript", "Tailwind CSS"],
     sortDate: "2026.01",
     DetailComponent: HarangDetail,
   },

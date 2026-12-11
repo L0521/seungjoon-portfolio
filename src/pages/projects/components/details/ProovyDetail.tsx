@@ -350,9 +350,9 @@ export default function ProovyDetail() {
                   <span className="font-bold text-blue-600 rounded bg-blue-50 mr-2">
                     Solution
                   </span>
-                  GitHub Status 확인을 통해 서버 장애임을 파악한 후, 보안 인증
-                  초기화를 위해 <strong>SSH 키 재생성 및 재등록</strong>을
-                  수행하여 안정적으로 인증을 갱신하고 배포를 재개했습니다.
+                  GitHub Status에서 서비스 장애를 확인했습니다. 배포를 다시
+                  진행하는 과정에서 <strong>SSH 키를 재생성해 등록</strong>했고,
+                  배포가 재개된 것을 확인했습니다.
                 </div>
               </div>
             </div>
