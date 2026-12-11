@@ -7,7 +7,7 @@ import {
 import { Suspense, useLayoutEffect, useRef } from "react";
 import Nav from "./Nav";
 import Contact from "./Contact";
-import profileImg from "../assets/profile.jpeg";
+import profileImg from "../assets/profile.webp";
 
 export default function PortfolioLayout() {
   const { pathname, key, state } = useLocation();
